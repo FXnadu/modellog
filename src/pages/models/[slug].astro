@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SITE } from "../../config";
+import { MODELS, renderDetail, type Model } from "../../lib/render";
+
+export function getStaticPaths() {
+  return MODELS.map((model: Model) => ({
+    params: { slug: model.slug },
+    props: { model },
+  }));
+}
+
+const { model } = Astro.props as { model: Model };
+const path = `/models/${model.slug}/`;
+const title = `${model.name}（${model.vendor}）— ${SITE.name}`;
+const description = `${model.announced} 发布的 ${model.name}：${model.desc}`;
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  breadcrumb={[
+    { name: "首页", path: "/" },
+    { name: "模型", path: "/" },
+    { name: model.name, path },
+  ]}
+>
+  <Fragment set:html={renderDetail(model.slug)} />
+</Base>

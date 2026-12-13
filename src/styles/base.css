@@ -1,0 +1,50 @@
+/* 基础层：只做重置和页面底色，页面自身样式见 almanac.css（全部限定在 #model-almanac 内） */
+:root,
+[data-theme="dark"] {
+  --page-bg: #0c1118;
+  --page-text: #d6cfc1;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --page-bg: #f7f4ed;
+  --page-text: #4d463e;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--page-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  max-width: 100%;
+}

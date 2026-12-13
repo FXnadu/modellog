@@ -1,0 +1,185 @@
+---
+import "../styles/base.css";
+import "../styles/almanac.css";
+import { SITE } from "../config";
+import type { FaqItem } from "../lib/content";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  faq?: FaqItem[];
+  breadcrumb?: { name: string; path: string }[];
+}
+
+const { title, description, path, faq, breadcrumb } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+const active = path.startsWith("/companies")
+  ? "companies"
+  : path.startsWith("/analysis")
+    ? "analysis"
+    : "home";
+
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": "WebSite",
+    "@id": SITE.url + "/#website",
+    url: SITE.url + "/",
+    name: SITE.name,
+    description: SITE.description,
+    inLanguage: SITE.lang,
+  },
+  {
+    "@type": "WebPage",
+    "@id": canonical + "#webpage",
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: SITE.lang,
+    isPartOf: { "@id": SITE.url + "/#website" },
+  },
+];
+
+if (breadcrumb && breadcrumb.length) {
+  graph.push({
+    "@type": "BreadcrumbList",
+    "@id": canonical + "#breadcrumb",
+    itemListElement: breadcrumb.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: new URL(item.path, SITE.url).href,
+    })),
+  });
+}
+
+if (faq && faq.length) {
+  graph.push({
+    "@type": "FAQPage",
+    "@id": canonical + "#faq",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link
+      href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700|space-grotesk:300,400,500"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={jsonLd} />
+    {/* 主题初始化：在样式表之前写入 data-theme，避免首屏闪烁 */}
+    <script is:inline>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("modellog-theme");
+        } catch (e) {
+          /* 隐私模式等存储不可用，按系统偏好继续 */
+        }
+        if (theme !== "light" && theme !== "dark") {
+          var prefersLight =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          theme = prefersLight ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <section class="tool" id="model-almanac">
+        <header>
+          <div class="wrap hd">
+            <a class="brand" href="/">
+              <strong>模型年鉴</strong>
+              <span>{SITE.name}</span>
+            </a>
+            <nav>
+              <a href="/" class:list={[{ on: active === "home" }]}>时间轴</a>
+              <a href="/companies/" class:list={[{ on: active === "companies" }]}>公司</a>
+              <a href="/analysis/" class:list={[{ on: active === "analysis" }]}>数据分析</a>
+            </nav>
+          </div>
+        </header>
+
+        <slot />
+
+        {
+          faq && faq.length > 0 && (
+            <section class="tool-faq" aria-labelledby="tool-faq-title">
+              <h2 id="tool-faq-title" class="tool-faq-title">
+                常见问题
+              </h2>
+              <div class="tool-faq-list">
+                {faq.map((item) => (
+                  <details class="tool-faq-item">
+                    <summary class="tool-faq-q">{item.q}</summary>
+                    <p class="tool-faq-a">{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </section>
+    </main>
+
+    <script>
+      // 时间轴/编年里的整行卡片不是链接（内部还嵌着厂商链接），点击空白区域时跳详情页
+      document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement | null;
+        if (!target) return;
+        const card = target.closest<HTMLElement>("[data-slug]");
+        if (card && card.dataset.slug && !target.closest("a")) {
+          location.href = "/models/" + card.dataset.slug + "/";
+        }
+      });
+
+      // 详情页引用格式复制
+      const copyBtn = document.getElementById("copyBtn") as HTMLButtonElement | null;
+      const citeText = document.getElementById("citeText");
+      if (copyBtn && citeText) {
+        copyBtn.addEventListener("click", () => {
+          const text = citeText.textContent || "";
+          const done = () => {
+            copyBtn.textContent = "已复制";
+            setTimeout(() => {
+              copyBtn.textContent = "复制";
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(done);
+          } else {
+            done();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

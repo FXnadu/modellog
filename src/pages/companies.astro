@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config";
+import { MODELS, VENDORS, renderCompanies } from "../lib/render";
+
+const title = `已收录公司 — ${SITE.name}`;
+const description = `本卷收录的 ${VENDORS.length} 家人工智能公司，按收录模型数量排序，共 ${MODELS.length} 个模型。`;
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/companies/"
+  breadcrumb={[
+    { name: "首页", path: "/" },
+    { name: "公司", path: "/companies/" },
+  ]}
+>
+  <Fragment set:html={renderCompanies()} />
+</Base>

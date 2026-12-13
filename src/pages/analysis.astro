@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config";
+import { MODELS, renderAnalysis } from "../lib/render";
+
+const title = `数据分析 — ${SITE.name}`;
+const description = `从发布时间、厂商、类型、开源比例、规格与来源等 8 个角度，分析本卷 ${MODELS.length} 条模型记录。`;
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/analysis/"
+  breadcrumb={[
+    { name: "首页", path: "/" },
+    { name: "数据分析", path: "/analysis/" },
+  ]}
+>
+  <Fragment set:html={renderAnalysis()} />
+</Base>

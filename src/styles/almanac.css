@@ -1,0 +1,1524 @@
+/* 模型年鉴（/tools/model-almanac/）
+   配色直接取自全站主题「夏日白昼 / 夏日暮色」：暖沙纸底 + 海蓝主色 + 少量琥珀与海沫绿。
+   不用高饱和红色；所有规则限定在 #model-almanac 内，深浅色跟随全站 data-theme。 */
+
+#model-almanac {
+  /* 浅色（默认） */
+  --m-bg: #f7f4ed;
+  --m-card: #fffdf7;
+  --m-ink: #2b2622;
+  --m-text: #4d463e;
+  --m-muted: #7a7166;
+  --m-line: rgba(43, 38, 34, 0.13);
+  --m-line-soft: rgba(43, 38, 34, 0.07);
+  --m-brand: #3a6f80;
+  --m-brand-ink: #2c5a69;
+  --m-brand-soft: rgba(58, 111, 128, 0.11);
+  --m-on-brand: #ffffff;
+  --m-ok: #276b55;
+  --m-ok-soft: rgba(47, 125, 99, 0.12);
+  --m-amber: #8a5f10;
+  --m-amber-soft: rgba(233, 169, 62, 0.2);
+  --m-hover: rgba(43, 38, 34, 0.045);
+  --m-shadow: 0 1px 2px rgba(43, 38, 34, 0.05);
+  --m-font: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  /* 覆盖全站 section 的 padding / max-width：本页自带顶栏与页脚 */
+  padding: 0;
+  max-width: none;
+  margin: 0;
+  color: var(--m-text);
+  font-family: var(--m-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="dark"] #model-almanac {
+  --m-bg: #0c1118;
+  --m-card: #141c26;
+  --m-ink: #fff8e7;
+  --m-text: #d6cfc1;
+  --m-muted: #98a1ad;
+  --m-line: rgba(255, 248, 231, 0.15);
+  --m-line-soft: rgba(255, 248, 231, 0.08);
+  --m-brand: #8fb6c4;
+  --m-brand-ink: #a9cad6;
+  --m-brand-soft: rgba(143, 182, 196, 0.16);
+  --m-on-brand: #0c1118;
+  --m-ok: #74c0a2;
+  --m-ok-soft: rgba(116, 192, 162, 0.16);
+  --m-amber: #f2c46a;
+  --m-amber-soft: rgba(242, 196, 106, 0.16);
+  --m-hover: rgba(255, 248, 231, 0.05);
+  --m-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+#model-almanac *,
+#model-almanac *::before,
+#model-almanac *::after {
+  box-sizing: border-box;
+}
+#model-almanac a {
+  color: inherit;
+  text-decoration: none;
+}
+#model-almanac a:focus-visible,
+#model-almanac button:focus-visible {
+  outline: 2px solid var(--m-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+#model-almanac .wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+/* 数字统一等宽对齐，不再用等宽字体做装饰 */
+#model-almanac .num,
+#model-almanac .vt-date,
+#model-almanac .bn,
+#model-almanac .rdate .d {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 顶栏 ===== */
+#model-almanac header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--m-bg);
+  background: color-mix(in srgb, var(--m-bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--m-line);
+}
+#model-almanac .hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 16px;
+}
+#model-almanac .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 0;
+}
+#model-almanac .brand strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--m-ink);
+  white-space: nowrap;
+}
+#model-almanac .brand span {
+  font-size: 12px;
+  color: var(--m-muted);
+  white-space: nowrap;
+}
+#model-almanac nav {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+}
+#model-almanac nav a {
+  font-size: 14px;
+  color: var(--m-text);
+  padding: 7px 14px;
+  border-radius: 8px;
+  transition: background 0.16s, color 0.16s;
+  white-space: nowrap;
+}
+#model-almanac nav a:hover {
+  background: var(--m-hover);
+  color: var(--m-ink);
+}
+#model-almanac nav a.on {
+  background: var(--m-brand);
+  color: var(--m-on-brand);
+  font-weight: 600;
+}
+
+/* ===== 页头（时间轴 / 分析 / 详情 / 厂商共用） ===== */
+#model-almanac .cover {
+  padding: 40px 0 8px;
+}
+#model-almanac .page-title {
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--m-ink);
+  letter-spacing: 0;
+}
+#model-almanac .page-sub {
+  margin-top: 10px;
+  max-width: 720px;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--m-text);
+}
+
+/* 关键数字 */
+#model-almanac .stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+#model-almanac .stat {
+  flex: 1 1 132px;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  border-radius: 12px;
+}
+#model-almanac .stat b {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--m-ink);
+  font-variant-numeric: tabular-nums;
+}
+#model-almanac .stat span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--m-muted);
+}
+
+/* 图例：颜色是什么意思，先说清楚 */
+#model-almanac .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--m-text);
+}
+#model-almanac .legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#model-almanac .legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+#model-almanac .legend .lg-ga i {
+  background: var(--m-ok);
+}
+#model-almanac .legend .lg-pv i {
+  background: var(--m-amber);
+}
+#model-almanac .legend .lg-new i {
+  background: var(--m-brand);
+}
+
+/* ===== 时间轴 =====
+   轴线固定在容器正中：左栏「厂商 + 日期」定列右对齐，右栏「模型名 + 状态」左对齐，
+   三列各自成一条竖直线，扫读时不用在行内找厂商。
+   竖线由每条记录与每个月份标题各画一段，首尾按圆点中心收口，行数变化也不会错位。 */
+#model-almanac .vt {
+  position: relative;
+  max-width: 940px;
+  margin: 28px auto 0;
+}
+#model-almanac .vt-month {
+  margin: 0 0 14px;
+  padding: 0;
+  max-width: none;
+}
+#model-almanac .vt-item::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--m-line);
+  transform: translateX(-1px);
+}
+#model-almanac .vt-list > .vt-item:last-child::before {
+  bottom: 50%;
+}
+#model-almanac .vt-month:not(:last-child) .vt-list > .vt-item:last-child::before {
+  bottom: -34px;
+}
+
+/* 月份标题：胶囊压在轴线上，用底色把竖线断开一截 */
+#model-almanac .vt-mhead {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+  margin-bottom: 6px;
+}
+#model-almanac .vt-mhead::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  bottom: -18px;
+  width: 2px;
+  background: var(--m-line);
+  transform: translateX(-1px);
+}
+#model-almanac .vt-mtag {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 16px;
+  border: 1px solid var(--m-line);
+  border-radius: 999px;
+  background: var(--m-bg);
+}
+#model-almanac .vt-mtag h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--m-ink);
+  white-space: nowrap;
+}
+#model-almanac .vt-count {
+  font-size: 12.5px;
+  color: var(--m-muted);
+  white-space: nowrap;
+}
+
+#model-almanac .vt-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+  padding: 10px;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+#model-almanac .vt-item:hover {
+  background: var(--m-hover);
+}
+/* 左栏：Logo、厂商名、日期各占固定列，右对齐贴轴 */
+#model-almanac .vt-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-right: 26px;
+  min-width: 0;
+}
+#model-almanac .vt-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 168px;
+  min-width: 0;
+}
+#model-almanac .vt-vendor {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13.5px;
+  color: var(--m-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.16s;
+}
+#model-almanac .vt-who:hover .vt-vendor {
+  color: var(--m-brand-ink);
+}
+#model-almanac .vt-date {
+  flex: 0 0 auto;
+  width: 62px;
+  font-size: 13px;
+  color: var(--m-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+#model-almanac .vt-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--m-card);
+  border: 2px solid var(--m-muted);
+  z-index: 1;
+  transition: transform 0.16s, border-color 0.16s, background 0.16s;
+}
+#model-almanac .vt-item:hover .vt-dot {
+  transform: translate(-50%, -50%) scale(1.2);
+  border-color: var(--m-brand);
+}
+#model-almanac .vt-item.is-new .vt-dot {
+  background: var(--m-brand);
+  border-color: var(--m-brand);
+}
+#model-almanac .vt-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-left: 26px;
+  min-width: 0;
+}
+#model-almanac .vt-name {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--m-ink);
+  transition: color 0.16s;
+}
+#model-almanac .vt-body:hover .vt-name {
+  color: var(--m-brand-ink);
+}
+#model-almanac .vt-status {
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#model-almanac .vt-status.st-ga {
+  color: var(--m-ok);
+  background: var(--m-ok-soft);
+}
+#model-almanac .vt-status.st-pv {
+  color: var(--m-amber);
+  background: var(--m-amber-soft);
+}
+#model-almanac .vt-new {
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: var(--m-on-brand);
+  background: var(--m-brand);
+  white-space: nowrap;
+}
+
+/* ===== 厂商 Logo ===== */
+#model-almanac .vmark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+#model-almanac .vmark-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--m-muted);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ===== 模型 Logo：只跟模型名走，和厂商 Logo 区分开 ===== */
+#model-almanac .mmark {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  vertical-align: -3px;
+}
+#model-almanac .mmark-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  background: var(--m-brand-soft, var(--m-muted));
+  color: var(--m-brand-ink, #fff);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+/* 模型名与 Logo 对齐：年表、编年卡片、详情页 */
+#model-almanac .vt-name,
+#model-almanac .chead h3,
+#model-almanac .dhead h1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+#model-almanac .dhead h1 {
+  gap: 12px;
+}
+#model-almanac .dhead h1 .mmark,
+#model-almanac .dhead h1 .mmark-fallback {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+#model-almanac .an-note a .mmark,
+#model-almanac .an-rank li a .mmark,
+#model-almanac .vchip .mmark,
+#model-almanac .vchip .mmark-fallback {
+  width: 15px;
+  height: 15px;
+  font-size: 9px;
+  vertical-align: -2px;
+}
+/* 正文里的链接是 inline 排版，Logo 需要自己留一点右侧间距 */
+#model-almanac .an-note a .mmark,
+#model-almanac .an-rank li a .mmark {
+  margin-right: 5px;
+}
+#model-almanac .vendor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--m-text);
+  white-space: nowrap;
+}
+#model-almanac .vref {
+  transition: color 0.16s;
+}
+#model-almanac .vref:hover {
+  color: var(--m-brand-ink);
+}
+#model-almanac .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--m-muted);
+  flex-shrink: 0;
+}
+
+/* ===== 分区标题 ===== */
+#model-almanac .sec-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+#model-almanac .sec-h .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--m-brand-soft);
+  color: var(--m-brand-ink);
+  font-size: 14px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+#model-almanac .sec-h h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--m-ink);
+  white-space: nowrap;
+}
+#model-almanac .sec-h .ln {
+  flex: 1;
+  height: 1px;
+  background: var(--m-line);
+}
+
+/* ===== 条形图 ===== */
+#model-almanac .brow {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+#model-almanac .brow:last-child {
+  margin-bottom: 0;
+}
+#model-almanac .brow .bl {
+  color: var(--m-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#model-almanac .brow .bl a:hover {
+  color: var(--m-brand-ink);
+}
+#model-almanac .brow .bt {
+  height: 10px;
+  background: var(--m-line-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  min-width: 0;
+}
+#model-almanac .brow .bf {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--m-brand);
+  background: color-mix(in srgb, var(--m-brand) 45%, transparent);
+}
+#model-almanac .brow .bf.a {
+  background: var(--m-brand);
+}
+#model-almanac .brow .bn {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--m-ink);
+  text-align: right;
+}
+
+/* ===== 分析页 ===== */
+#model-almanac .an-sec {
+  margin-top: 44px;
+}
+#model-almanac .an-note {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--m-text);
+  margin-bottom: 14px;
+  max-width: 860px;
+}
+#model-almanac .an-note b {
+  color: var(--m-ink);
+  font-weight: 700;
+}
+#model-almanac .an-note a {
+  color: var(--m-brand-ink);
+  border-bottom: 1px solid var(--m-line);
+}
+#model-almanac .an-note a:hover {
+  border-color: var(--m-brand);
+}
+#model-almanac .an-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#model-almanac .an-card {
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  min-width: 0;
+  box-shadow: var(--m-shadow);
+}
+#model-almanac .an-card h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--m-ink);
+  margin-bottom: 14px;
+}
+#model-almanac .an-scroll {
+  overflow-x: auto;
+}
+#model-almanac .an-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#model-almanac .an-table th {
+  text-align: left;
+  font-size: 13px;
+  color: var(--m-muted);
+  font-weight: 500;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--m-line);
+  white-space: nowrap;
+}
+#model-almanac .an-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--m-line-soft);
+  white-space: nowrap;
+  color: var(--m-text);
+}
+#model-almanac .an-table td.num {
+  color: var(--m-ink);
+  font-weight: 600;
+}
+#model-almanac .an-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+#model-almanac .an-table tbody tr:hover td {
+  background: var(--m-hover);
+}
+#model-almanac .an-rank {
+  list-style: none;
+  counter-reset: rk;
+}
+#model-almanac .an-rank li {
+  counter-increment: rk;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--m-line-soft);
+  font-size: 14px;
+}
+#model-almanac .an-rank li:last-child {
+  border-bottom: 0;
+}
+#model-almanac .an-rank li::before {
+  content: counter(rk);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--m-brand-soft);
+  color: var(--m-brand-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+#model-almanac .an-rank li b {
+  font-size: 15px;
+  min-width: 60px;
+  color: var(--m-ink);
+  font-variant-numeric: tabular-nums;
+}
+#model-almanac .an-rank li a {
+  color: var(--m-ink);
+  font-weight: 600;
+}
+#model-almanac .an-rank li a:hover {
+  color: var(--m-brand-ink);
+}
+#model-almanac .an-rank li span {
+  font-size: 13px;
+  color: var(--m-muted);
+}
+#model-almanac .an-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#model-almanac .an-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#model-almanac .an-fact {
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  min-width: 0;
+  box-shadow: var(--m-shadow);
+}
+#model-almanac .an-fact i {
+  font-style: normal;
+  display: block;
+  font-size: 13px;
+  color: var(--m-muted);
+}
+#model-almanac .an-fact b {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--m-ink);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+#model-almanac .an-fact b a:hover {
+  color: var(--m-brand-ink);
+}
+#model-almanac .an-fact span {
+  display: block;
+  font-size: 13px;
+  color: var(--m-muted);
+  margin-top: 4px;
+}
+
+/* ===== 口径说明 ===== */
+#model-almanac .rules {
+  margin-top: 44px;
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+#model-almanac .rules ol {
+  list-style: none;
+  counter-reset: r;
+  margin-top: 4px;
+}
+#model-almanac .rules li {
+  counter-increment: r;
+  position: relative;
+  padding-left: 34px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--m-text);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--m-line-soft);
+}
+#model-almanac .rules li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+#model-almanac .rules li::before {
+  content: counter(r);
+  position: absolute;
+  left: 0;
+  top: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--m-line-soft);
+  color: var(--m-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+#model-almanac .rules li b {
+  color: var(--m-ink);
+  font-weight: 700;
+}
+
+/* ===== 厂商专属编年页 ===== */
+#model-almanac .vpage {
+  padding-top: 34px;
+}
+#model-almanac .vpage-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--m-line);
+}
+#model-almanac .vpage-logo {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--m-line);
+  border-radius: 16px;
+  background: var(--m-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#model-almanac .vpage-logo .vmark,
+#model-almanac .vpage-logo .vmark-fallback {
+  width: 34px;
+  height: 34px;
+}
+#model-almanac .vpage-logo .vmark-fallback {
+  font-size: 17px;
+  border-radius: 9px;
+}
+#model-almanac .vpage-meta {
+  min-width: 0;
+}
+#model-almanac .vpage-meta h1 {
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--m-ink);
+}
+#model-almanac .vpage-meta p {
+  font-size: 14px;
+  color: var(--m-muted);
+  margin-top: 6px;
+}
+#model-almanac .vpage-meta p b {
+  color: var(--m-ink);
+  font-weight: 700;
+}
+#model-almanac .vchip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 4px;
+}
+#model-almanac .vchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 12px;
+  border: 1px solid var(--m-line);
+  border-radius: 999px;
+  background: var(--m-card);
+  color: var(--m-text);
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+  white-space: nowrap;
+}
+#model-almanac .vchip:hover {
+  border-color: var(--m-brand);
+  color: var(--m-brand-ink);
+}
+#model-almanac .vchip.on {
+  background: var(--m-brand);
+  border-color: var(--m-brand);
+  color: var(--m-on-brand);
+  font-weight: 600;
+}
+#model-almanac .vchip .vmark {
+  width: 16px;
+  height: 16px;
+}
+#model-almanac .vchip-sub {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-left: 2px;
+}
+#model-almanac .vpage-list {
+  margin-top: 8px;
+}
+
+/* ===== 公司列表页 ===== */
+#model-almanac .co-list {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--m-line);
+}
+#model-almanac .co-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto 88px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 8px;
+  border-bottom: 1px solid var(--m-line-soft);
+  transition: background 0.16s;
+}
+#model-almanac .co-row:hover {
+  background: var(--m-hover);
+}
+#model-almanac .co-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--m-ink);
+}
+#model-almanac .co-region {
+  font-size: 13px;
+  color: var(--m-muted);
+}
+#model-almanac .co-n {
+  font-size: 13px;
+  color: var(--m-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#model-almanac .co-n b {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--m-ink);
+}
+
+/* ===== 编年卡片（厂商页复用） ===== */
+#model-almanac .month {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 12px;
+}
+#model-almanac .month .mlabel {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--m-ink);
+  white-space: nowrap;
+}
+#model-almanac .month .mcount {
+  font-size: 13px;
+  color: var(--m-muted);
+  white-space: nowrap;
+}
+#model-almanac .month .mnew {
+  font-size: 12.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--m-on-brand);
+  background: var(--m-brand);
+  white-space: nowrap;
+}
+#model-almanac .month .mline {
+  flex: 1;
+  height: 1px;
+  background: var(--m-line);
+}
+#model-almanac .row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 20px;
+}
+#model-almanac .rdate {
+  position: relative;
+  border-right: 2px solid var(--m-line);
+  text-align: right;
+  padding: 16px 14px 0 0;
+}
+#model-almanac .rdate::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 23px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--m-brand);
+  box-shadow: 0 0 0 3px var(--m-bg);
+}
+#model-almanac .rdate .d {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--m-ink);
+}
+#model-almanac .rdate .m {
+  display: block;
+  font-size: 12px;
+  color: var(--m-muted);
+  margin-top: 2px;
+}
+#model-almanac .rbody {
+  padding-bottom: 12px;
+  min-width: 0;
+}
+#model-almanac .card {
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  cursor: pointer;
+  box-shadow: var(--m-shadow);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+#model-almanac .card:hover {
+  border-color: var(--m-brand);
+  box-shadow: 0 6px 18px -12px rgba(43, 38, 34, 0.45);
+}
+#model-almanac .chead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#model-almanac .chead h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--m-ink);
+  line-height: 1.35;
+}
+#model-almanac .no {
+  font-size: 12px;
+  color: var(--m-muted);
+}
+#model-almanac .badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#model-almanac .badge .ti {
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#model-almanac .b-type {
+  background: var(--m-line-soft);
+  color: var(--m-text);
+}
+#model-almanac .b-ga {
+  background: var(--m-ok-soft);
+  color: var(--m-ok);
+}
+#model-almanac .b-pv {
+  background: var(--m-amber-soft);
+  color: var(--m-amber);
+}
+#model-almanac .b-open {
+  background: transparent;
+  color: var(--m-ok);
+  border: 1px solid var(--m-ok);
+}
+#model-almanac .b-new {
+  background: var(--m-brand);
+  color: var(--m-on-brand);
+  font-weight: 600;
+}
+#model-almanac .b-tier {
+  font-weight: 500;
+}
+#model-almanac .t-A {
+  background: var(--m-ok-soft);
+  color: var(--m-ok);
+}
+#model-almanac .t-B {
+  background: var(--m-brand-soft);
+  color: var(--m-brand-ink);
+}
+#model-almanac .t-C {
+  background: var(--m-amber-soft);
+  color: var(--m-amber);
+}
+#model-almanac .t-D {
+  background: var(--m-line-soft);
+  color: var(--m-muted);
+}
+#model-almanac .cmeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+#model-almanac .desc {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--m-text);
+}
+#model-almanac .specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--m-line-soft);
+  font-size: 13.5px;
+  color: var(--m-ink);
+}
+#model-almanac .specs i {
+  font-style: normal;
+  color: var(--m-muted);
+  margin-right: 5px;
+  font-size: 13px;
+}
+
+/* ===== 详情页 ===== */
+#model-almanac .detail {
+  padding: 34px 0 0;
+}
+#model-almanac .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--m-text);
+  cursor: pointer;
+  margin-bottom: 22px;
+  padding: 6px 12px;
+  border: 1px solid var(--m-line);
+  border-radius: 999px;
+  background: var(--m-card);
+  transition: border-color 0.16s, color 0.16s;
+}
+#model-almanac .back:hover {
+  border-color: var(--m-brand);
+  color: var(--m-brand-ink);
+}
+#model-almanac .dhead {
+  border-bottom: 1px solid var(--m-line);
+  padding-bottom: 18px;
+}
+#model-almanac .dno {
+  font-size: 13px;
+  color: var(--m-muted);
+}
+#model-almanac .dhead h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--m-ink);
+  margin-top: 6px;
+}
+#model-almanac .dhead .dmeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+#model-almanac .dbody {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 36px;
+  padding-top: 26px;
+}
+#model-almanac .dl {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--m-text);
+}
+#model-almanac .dl > p {
+  margin-bottom: 12px;
+}
+#model-almanac .dl p.label {
+  font-size: 13px;
+  color: var(--m-muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 20px;
+}
+#model-almanac .dl p.label:first-child {
+  margin-top: 0;
+}
+#model-almanac .dates {
+  border-left: 2px solid var(--m-line);
+  padding-left: 16px;
+  margin-top: 6px;
+}
+#model-almanac .ditem {
+  position: relative;
+  padding-bottom: 14px;
+  font-size: 14px;
+}
+#model-almanac .ditem:last-child {
+  padding-bottom: 0;
+}
+#model-almanac .ditem::before {
+  content: "";
+  position: absolute;
+  left: -21.5px;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--m-line);
+}
+#model-almanac .ditem.on::before {
+  background: var(--m-brand);
+}
+#model-almanac .ditem b {
+  display: block;
+  font-size: 14.5px;
+  color: var(--m-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#model-almanac .ditem span {
+  font-size: 13px;
+  color: var(--m-muted);
+}
+#model-almanac .ditem.none b {
+  color: var(--m-muted);
+  font-weight: 400;
+}
+#model-almanac .dmain {
+  min-width: 0;
+}
+#model-almanac .dmain > p.prose {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--m-text);
+}
+#model-almanac .fieldset {
+  margin-top: 24px;
+  border: 1px solid var(--m-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+#model-almanac .frow {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  font-size: 14.5px;
+  border-bottom: 1px solid var(--m-line-soft);
+}
+#model-almanac .frow:last-child {
+  border-bottom: 0;
+}
+#model-almanac .frow .fk {
+  padding: 10px 14px;
+  background: var(--m-hover);
+  color: var(--m-muted);
+  font-size: 13.5px;
+  border-right: 1px solid var(--m-line-soft);
+}
+#model-almanac .frow .fv {
+  padding: 10px 14px;
+  color: var(--m-ink);
+}
+#model-almanac .cite {
+  margin-top: 24px;
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+#model-almanac .cite .ch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+#model-almanac .cite .ch span {
+  font-size: 13px;
+  color: var(--m-muted);
+}
+#model-almanac .cite button {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--m-line);
+  background: var(--m-card);
+  color: var(--m-text);
+  cursor: pointer;
+  transition: border-color 0.16s, color 0.16s;
+}
+#model-almanac .cite button:hover {
+  border-color: var(--m-brand);
+  color: var(--m-brand-ink);
+}
+#model-almanac .cite p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--m-text);
+  word-break: break-all;
+}
+#model-almanac .srcbox {
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: var(--m-text);
+  line-height: 1.8;
+}
+#model-almanac .srcbox a {
+  color: var(--m-brand-ink);
+  border-bottom: 1px solid var(--m-line);
+}
+#model-almanac .srcbox a:hover {
+  border-color: var(--m-brand);
+}
+#model-almanac .src-tier {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  margin-right: 8px;
+  font-weight: 500;
+}
+#model-almanac .src-note {
+  color: var(--m-muted);
+  font-size: 13px;
+}
+
+/* ===== 空状态 / 页脚 ===== */
+#model-almanac .empty {
+  padding: 64px 0;
+  text-align: center;
+}
+#model-almanac .empty p {
+  font-size: 15px;
+  color: var(--m-muted);
+}
+#model-almanac .empty button {
+  margin-top: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--m-line);
+  background: var(--m-card);
+  cursor: pointer;
+  color: var(--m-text);
+}
+#model-almanac footer {
+  padding: 32px 0 48px;
+  margin-top: 52px;
+  border-top: 1px solid var(--m-line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#model-almanac footer .fnote {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--m-muted);
+  max-width: 520px;
+}
+#model-almanac footer .fvol {
+  font-size: 13px;
+  color: var(--m-muted);
+}
+
+/* 常见问题：与本页容器同宽 */
+#model-almanac .tool-faq {
+  max-width: 1120px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+}
+
+/* ===== 窄屏 ===== */
+@media (max-width: 820px) {
+  #model-almanac .an-cols {
+    grid-template-columns: 1fr;
+  }
+  #model-almanac .an-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  #model-almanac .dbody {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  #model-almanac .dates {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--m-line);
+    padding-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+  }
+  #model-almanac .ditem::before {
+    display: none;
+  }
+  #model-almanac .frow {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  #model-almanac .wrap {
+    padding: 0 18px;
+  }
+  #model-almanac .cover {
+    padding: 30px 0 6px;
+  }
+  #model-almanac .brand span {
+    display: none;
+  }
+  #model-almanac nav a {
+    font-size: 13.5px;
+    padding: 6px 10px;
+  }
+  #model-almanac .hd {
+    height: 54px;
+  }
+  #model-almanac .rules {
+    padding: 18px;
+  }
+  #model-almanac .brow {
+    grid-template-columns: 92px minmax(0, 1fr) 30px;
+  }
+  #model-almanac .an-facts {
+    grid-template-columns: 1fr;
+  }
+  #model-almanac .row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 13px;
+  }
+  #model-almanac .rdate {
+    padding-right: 10px;
+  }
+  #model-almanac .co-row {
+    grid-template-columns: 20px minmax(0, 1fr) auto 74px;
+    gap: 10px;
+    padding: 12px 4px;
+  }
+  #model-almanac .rdate .d {
+    font-size: 15px;
+  }
+  #model-almanac .card {
+    padding: 14px 15px 13px;
+  }
+  #model-almanac .chead h3 {
+    font-size: 16px;
+  }
+  #model-almanac .tool-faq {
+    padding: 0 18px;
+  }
+
+  /* 时间轴窄屏：两侧各放不下半栏，改为轴线靠左、每条记录拆成两行（上：厂商+日期，下：模型名） */
+  #model-almanac .vt-item {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+    padding: 9px 6px;
+  }
+  #model-almanac .vt-item::before {
+    left: 16px;
+  }
+  #model-almanac .vt-dot {
+    left: 16px;
+  }
+  #model-almanac .vt-side {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0 0 0 40px;
+  }
+  #model-almanac .vt-who {
+    width: auto;
+  }
+  #model-almanac .vt-date {
+    width: auto;
+    text-align: left;
+  }
+  #model-almanac .vt-body {
+    padding-left: 40px;
+    gap: 8px;
+  }
+  #model-almanac .vt-mhead {
+    justify-content: flex-start;
+    padding: 12px 0 12px 40px;
+  }
+  #model-almanac .vt-mhead::after {
+    left: 16px;
+    top: 0;
+    bottom: -18px;
+  }
+  #model-almanac .vt-mtag {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  #model-almanac .vt-name {
+    font-size: 14.5px;
+  }
+  #model-almanac .vt-vendor {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  #model-almanac .hd {
+    gap: 8px;
+  }
+  #model-almanac nav {
+    gap: 2px;
+  }
+  #model-almanac nav a {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  #model-almanac .stat {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SITE } from "../../config";
+import { VENDORS, modelsOfVendor, renderVendor, vslug } from "../../lib/render";
+
+export function getStaticPaths() {
+  return VENDORS.map((vendor: string) => ({
+    params: { slug: vslug(vendor) },
+    props: { vendor },
+  }));
+}
+
+const { vendor } = Astro.props as { vendor: string };
+const path = `/vendors/${vslug(vendor)}/`;
+const list = modelsOfVendor(vendor);
+const title = `${vendor} 模型编年 — ${SITE.name}`;
+const description = `${vendor} 收录的 ${list.length} 个模型，按发布时间排列。`;
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  breadcrumb={[
+    { name: "首页", path: "/" },
+    { name: "公司", path: "/companies/" },
+    { name: vendor, path },
+  ]}
+>
+  <Fragment set:html={renderVendor(vslug(vendor))} />
+</Base>
