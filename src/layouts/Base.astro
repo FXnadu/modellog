@@ -161,6 +161,15 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
         }
       });
 
+      // 厂商页窄屏下切换条是横向滚动，进页面时把当前厂商滚到可视区中间
+      const chipRow = document.querySelector<HTMLElement>(".vchip-row");
+      const activeChip = chipRow?.querySelector<HTMLElement>(".vchip.on");
+      if (chipRow && activeChip && chipRow.scrollWidth > chipRow.clientWidth) {
+        const rowRect = chipRow.getBoundingClientRect();
+        const chipRect = activeChip.getBoundingClientRect();
+        chipRow.scrollLeft += chipRect.left - rowRect.left - (rowRect.width - chipRect.width) / 2;
+      }
+
       // 详情页引用格式复制
       const copyBtn = document.getElementById("copyBtn") as HTMLButtonElement | null;
       const citeText = document.getElementById("citeText");

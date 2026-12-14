@@ -8,3 +8,83 @@ import { renderTimeline } from "../lib/render";
 <Base title={SITE.title} description={SITE.description} path="/" faq={FAQ}>
   <Fragment set:html={renderTimeline()} />
 </Base>
+
+<script>
+  const tabList = document.querySelector<HTMLElement>(".model-tabs");
+  const timeline = document.getElementById("model-timeline");
+
+  if (tabList && timeline) {
+    const tabs = Array.from(tabList.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+    const months = Array.from(timeline.querySelectorAll<HTMLElement>(".vt-month"));
+
+    const matches = (item: HTMLElement, filter: string) => {
+      if (filter === "all") return true;
+      if (filter === "open") return item.dataset.open === "true";
+      if (filter === "closed") return item.dataset.open === "false";
+      if (filter === "language") return ["文本", "多模态", "智能体"].includes(item.dataset.type || "");
+      if (filter === "audio") return item.dataset.type === "音频";
+      if (filter === "image") return item.dataset.type === "图像";
+      if (filter === "video") return item.dataset.type === "视频";
+      return false;
+    };
+
+    const activateTab = (activeTab: HTMLButtonElement, moveFocus = false) => {
+      const filter = activeTab.dataset.filter || "all";
+      tabs.forEach((tab) => {
+        const active = tab === activeTab;
+        tab.classList.toggle("on", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      timeline.setAttribute("aria-labelledby", activeTab.id);
+
+      months.forEach((month) => {
+        const items = Array.from(month.querySelectorAll<HTMLElement>(".vt-item"));
+        const visibleItems = items.filter((item) => matches(item, filter));
+
+        items.forEach((item) => {
+          item.hidden = !visibleItems.includes(item);
+          item.classList.remove("is-filter-first", "is-filter-last");
+        });
+
+        let previousDate = "";
+        visibleItems.forEach((item, index) => {
+          const date = item.querySelector<HTMLTimeElement>(".vt-date");
+          const sameDay = date?.dateTime === previousDate;
+          item.classList.toggle("is-dup", sameDay);
+          item.classList.toggle("is-filter-first", index === 0);
+          item.classList.toggle("is-filter-last", index === visibleItems.length - 1);
+          date?.classList.toggle("is-dup", sameDay);
+          if (date) date.textContent = sameDay ? "" : date.dataset.dateLabel || "";
+          if (date) previousDate = date.dateTime;
+        });
+
+        month.hidden = visibleItems.length === 0;
+        const count = month.querySelector<HTMLElement>(".vt-count");
+        if (count) count.textContent = visibleItems.length + " 条";
+      });
+
+      if (moveFocus) activeTab.focus();
+    };
+
+    tabList.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const tab = target.closest<HTMLButtonElement>("[data-filter]");
+      if (tab && tabList.contains(tab)) activateTab(tab);
+    });
+
+    tabList.addEventListener("keydown", (event) => {
+      const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (current < 0) return;
+      let next = current;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activateTab(tabs[next], true);
+    });
+  }
+</script>

@@ -91,10 +91,27 @@ const VENDOR_ICON: Record<string, [string, string]> = {
   "Black Forest Labs": ["https://blackforestlabs.ai/favicon.ico", "black-forest-labs"],
   AWS: ["https://aws.amazon.com/favicon.ico", "aws"],
   小米: ["https://api.iconify.design/simple-icons/xiaomi.svg?color=%23ff6900", "xiaomi"],
-  腾讯: ["https://api.iconify.design/simple-icons/tencentqq.svg?color=%2312b7f5", "tencent"],
+  腾讯: ["https://api.iconify.design/thesvg-color/tencent.svg", "tencent"],
+  蚂蚁数科: ["https://gw.alipayobjects.com/zos/bmw-prod/d7490aea-bbd4-4031-97c4-497ee4d19be3.ico", "antdigital.png"],
   NVIDIA: ["https://api.iconify.design/simple-icons/nvidia.svg?color=%2376b900", "nvidia"],
   微软: ["https://api.iconify.design/logos/microsoft-icon.svg", "microsoft"],
   Cohere: ["https://api.iconify.design/logos/cohere-icon.svg", "cohere"],
+  快手: ["https://api.iconify.design/thesvg-color/kuaishou.svg", "kuaishou"],
+  商汤: ["https://www.sensetime.com/assets/favicon.ico", "sensetime.ico"],
+  昆仑万维: ["https://www.kunlun.com/favicon.ico", "kunlun.ico"],
+  华为: ["https://api.iconify.design/thesvg-color/huawei.svg", "huawei"],
+  百川智能: ["https://api.iconify.design/thesvg-color/baichuan.svg", "baichuan"],
+  零一万物: ["https://www.lingyiwanwu.com/branding/favicon.0fef830a.svg", "01ai.svg"],
+  生数科技: ["https://www.shengshu.com/favicon.ico", "shengshu.png"],
+  爱诗科技: ["https://cdn.pixverse.ai/media/pixverse/favicon.svg", "aishi.svg"],
+  美团: ["https://api.iconify.design/thesvg-color/meituan.svg", "meituan"],
+  vivo: ["https://api.iconify.design/thesvg-color/vivo.svg", "vivo"],
+  "Stability AI": ["https://stability.ai/favicon.ico", "stability.webp"],
+  Runway: ["https://api.iconify.design/thesvg-color/runway.svg", "runway"],
+  "Luma AI": ["https://api.iconify.design/thesvg-color/luma.svg", "luma"],
+  Midjourney: ["https://commons.wikimedia.org/wiki/Special:FilePath/Midjourney_Emblem.svg", "midjourney"],
+  ElevenLabs: ["https://api.iconify.design/thesvg-color/elevenlabs.svg", "elevenlabs"],
+  Apple: ["https://www.apple.com/favicon.ico", "apple.ico"],
 };
 
 /* 兜底文件名带扩展名时原样使用，否则按 .svg 处理 */
@@ -141,10 +158,27 @@ const MODEL_ICON: Record<string, [string, string]> = {
   flux: ["https://api.iconify.design/thesvg-color/flux-black-forest-labs.svg", "flux"],
   amazon: ["https://api.iconify.design/simple-icons/amazon.svg?color=%2323272e", "amazon"],
   mimo: ["https://mimo.mi.com/favicon.png", "mimo"],
-  hunyuan: ["https://api.iconify.design/thesvg-color/hunyuan.svg", "hunyuan"],
+  hunyuan: ["https://cdn-front.hy.tencent.com/logo.svg", "hunyuan"],
+  ling: ["https://www.ant-ling.com/favicon.ico", "antling.png"],
   nemotron: ["https://api.iconify.design/simple-icons/nvidia.svg?color=%2376b900", "nemotron"],
   phi: ["https://api.iconify.design/simple-icons/microsoft.svg?color=%2300a4ef", "phi"],
   command: ["https://api.iconify.design/logos/cohere-icon.svg", "command"],
+  kling: ["https://api.iconify.design/thesvg-color/kling.svg", "kling"],
+  sensetime: ["https://www.sensetime.com/assets/favicon.ico", "sensetime.ico"],
+  kunlun: ["https://www.kunlun.com/favicon.ico", "kunlun.ico"],
+  huawei: ["https://api.iconify.design/thesvg-color/huawei.svg", "huawei"],
+  baichuan: ["https://api.iconify.design/thesvg-color/baichuan.svg", "baichuan"],
+  "01ai": ["https://www.lingyiwanwu.com/branding/favicon.0fef830a.svg", "01ai.svg"],
+  shengshu: ["https://www.shengshu.com/favicon.ico", "shengshu.png"],
+  aishi: ["https://cdn.pixverse.ai/media/pixverse/favicon.svg", "aishi.svg"],
+  meituan: ["https://api.iconify.design/thesvg-color/meituan.svg", "meituan"],
+  vivo: ["https://api.iconify.design/thesvg-color/vivo.svg", "vivo"],
+  stability: ["https://stability.ai/favicon.ico", "stability.webp"],
+  runway: ["https://api.iconify.design/thesvg-color/runway.svg", "runway"],
+  luma: ["https://api.iconify.design/thesvg-color/luma.svg", "luma"],
+  midjourney: ["https://commons.wikimedia.org/wiki/Special:FilePath/Midjourney_Emblem.svg", "midjourney"],
+  elevenlabs: ["https://api.iconify.design/thesvg-color/elevenlabs.svg", "elevenlabs"],
+  apple: ["https://www.apple.com/favicon.ico", "apple.ico"],
 };
 
 function modelIconKey(m: Model): string {
@@ -174,9 +208,26 @@ function modelIconKey(m: Model): string {
   if (m.vendor === "AWS") return "amazon";
   if (m.vendor === "小米") return "mimo";
   if (m.vendor === "腾讯") return "hunyuan";
+  if (m.vendor === "蚂蚁数科") return "ling";
   if (m.vendor === "NVIDIA") return "nemotron";
   if (m.vendor === "微软") return "phi";
   if (m.vendor === "Cohere") return "command";
+  if (m.vendor === "快手") return "kling";
+  if (m.vendor === "商汤") return "sensetime";
+  if (m.vendor === "昆仑万维") return "kunlun";
+  if (m.vendor === "华为") return "huawei";
+  if (m.vendor === "百川智能") return "baichuan";
+  if (m.vendor === "零一万物") return "01ai";
+  if (m.vendor === "生数科技") return "shengshu";
+  if (m.vendor === "爱诗科技") return "aishi";
+  if (m.vendor === "美团") return "meituan";
+  if (m.vendor === "vivo") return "vivo";
+  if (m.vendor === "Stability AI") return "stability";
+  if (m.vendor === "Runway") return "runway";
+  if (m.vendor === "Luma AI") return "luma";
+  if (m.vendor === "Midjourney") return "midjourney";
+  if (m.vendor === "ElevenLabs") return "elevenlabs";
+  if (m.vendor === "Apple") return "apple";
   return "";
 }
 
@@ -221,6 +272,22 @@ const VENDOR_SLUG: Record<string, string> = {
   NVIDIA: "nvidia",
   微软: "microsoft",
   Cohere: "cohere",
+  快手: "kuaishou",
+  商汤: "sensetime",
+  昆仑万维: "kunlun",
+  华为: "huawei",
+  百川智能: "baichuan",
+  零一万物: "01ai",
+  生数科技: "shengshu",
+  爱诗科技: "aishi",
+  美团: "meituan",
+  vivo: "vivo",
+  "Stability AI": "stability",
+  Runway: "runway",
+  "Luma AI": "luma",
+  Midjourney: "midjourney",
+  ElevenLabs: "elevenlabs",
+  Apple: "apple",
 };
 
 export const vslug = (v: string) => VENDOR_SLUG[v] || encodeURIComponent(v);
@@ -290,6 +357,16 @@ function badges(m: Model): string {
 }
 
 /* ===================== 卷首：垂直时间轴 ===================== */
+const MODEL_TABS: Array<[string, string]> = [
+  ["all", "全部模型"],
+  ["language", "语言类模型"],
+  ["audio", "声音模型"],
+  ["image", "图像模型"],
+  ["video", "视频模型"],
+  ["open", "开源模型"],
+  ["closed", "闭源模型"],
+];
+
 export function renderTimeline(): string {
   // 按月分组（公告日倒序），用一条连续的竖线串起整卷记录
   const groups: Record<string, Model[]> = {};
@@ -306,34 +383,38 @@ export function renderTimeline(): string {
       const items = groups[k]
         .slice()
         .sort((a, b) => b.announced.localeCompare(a.announced) || a.no.localeCompare(b.no));
+      // 同一天发布的多个模型只在首条标日期，后续留空但保留列宽，模型名仍对齐
+      let prevDate = "";
       const rows = items
-        .map((m) => {
+        .map((m, index) => {
           const fresh = isNew(m.announced);
           const st = m.status === "预览版" ? "st-pv" : "st-ga";
-          // 左栏 = 谁 + 何时（厂商与日期固定列对齐），中轴居中，右栏 = 是什么
+          const sameDay = m.announced === prevDate;
+          prevDate = m.announced;
+          // 行首 = 何时（固定列，与模型名同一水平线），中部 = 是什么（模型名为主），行末 = 谁（弱信息）
           // 厂商名/Logo 进厂商编年页，模型名进模型详情
           return (
             '<div class="vt-item' +
             (fresh ? " is-new" : "") +
+            (sameDay ? " is-dup" : "") +
+            (index === 0 ? " is-filter-first" : "") +
+            (index === items.length - 1 ? " is-filter-last" : "") +
             '" data-slug="' +
             m.slug +
+            '" data-type="' +
+            m.type +
+            '" data-open="' +
+            m.open +
             '">' +
-            '<span class="vt-side">' +
-            '<a class="vt-who" href="' +
-            vendorUrl(m.vendor) +
-            '" title="查看 ' +
-            esc(m.vendor) +
-            ' 的编年">' +
-            vmark(m.vendor) +
-            '<span class="vt-vendor">' +
-            m.vendor +
-            "</span></a>" +
-            '<time class="vt-date" datetime="' +
+            '<time class="vt-date' +
+            (sameDay ? " is-dup" : "") +
+            '" datetime="' +
             m.announced +
-            '">' +
+            '" data-date-label="' +
             cnDate(m.announced) +
+            '">' +
+            (sameDay ? "" : cnDate(m.announced)) +
             "</time>" +
-            "</span>" +
             '<span class="vt-dot"></span>' +
             '<a class="vt-body" href="' +
             modelUrl(m.slug) +
@@ -349,6 +430,15 @@ export function renderTimeline(): string {
             "</span>" +
             (fresh ? '<span class="vt-new">新</span>' : "") +
             "</a>" +
+            '<a class="vt-who" href="' +
+            vendorUrl(m.vendor) +
+            '" title="查看 ' +
+            esc(m.vendor) +
+            ' 的编年">' +
+            vmark(m.vendor) +
+            '<span class="vt-vendor">' +
+            m.vendor +
+            "</span></a>" +
             "</div>"
           );
         })
@@ -375,20 +465,31 @@ export function renderTimeline(): string {
 
   return (
     '<section class="wrap cover">' +
-    '<h1 class="page-title">模型年鉴</h1>' +
-    '<p class="page-sub">从 2022 年底到现在，公开宣布过的人工智能模型都在这里，按发布时间从新到旧排成一条线。越靠上越新，点模型名看详情，点公司名看这家公司发过什么。</p>' +
-    '<div class="stat-row">' +
-    stat(MODELS.length, "个模型") +
-    stat(VENDORS.length, "家公司") +
-    stat(MODELS.filter((m) => m.sourceTier === "A").length, "条来自官方") +
-    stat(MODELS.filter((m) => m.verified).length, "条逐条核对过") +
+    '<h1 class="sr-only">模型年鉴</h1>' +
+    '<div class="model-tabs" role="tablist" aria-label="模型分类">' +
+    MODEL_TABS.map(
+      ([value, label], index) =>
+        '<button class="model-tab' +
+        (index === 0 ? " on" : "") +
+        '" type="button" role="tab" id="model-tab-' +
+        value +
+        '" data-filter="' +
+        value +
+        '" aria-controls="model-timeline" aria-selected="' +
+        (index === 0) +
+        '" tabindex="' +
+        (index === 0 ? 0 : -1) +
+        '">' +
+        label +
+        "</button>"
+    ).join("") +
     "</div>" +
     '<div class="legend">' +
     '<span class="lg-ga"><i></i>正式版：已经完全开放</span>' +
     '<span class="lg-pv"><i></i>预览版：已能用，但还在试用</span>' +
     '<span class="lg-new"><i></i>最近 7 天新收录</span>' +
     "</div>" +
-    '<div class="vt">' +
+    '<div class="vt" id="model-timeline" role="tabpanel" aria-labelledby="model-tab-all">' +
     timeline +
     "</div>" +
     footerHTML() +
@@ -588,6 +689,12 @@ export function renderAnalysis(): string {
   /* ---------- IV 开放与许可 ---------- */
   const licCount = countBy(opens, (m) => licBase(m.license));
   const licTop = Object.keys(licCount).sort((a, b) => licCount[b] - licCount[a])[0];
+  /* 开放权重模型里公布了参数规模的那些，按参数量从大到小排列，用于开源参数排行 */
+  const openWithParams = opens
+    .map((m) => ({ m: m, v: paramsMax(m.params) }))
+    .filter((x): x is { m: Model; v: number } => x.v !== null)
+    .sort((a, b) => b.v - a.v || a.m.name.localeCompare(b.m.name));
+  const openParamTop = openWithParams.slice(0, 10);
 
   /* ---------- V 规格与价格 ---------- */
   const CTX_BUCKETS: Array<[string, number, number]> = [
@@ -661,15 +768,15 @@ export function renderAnalysis(): string {
         (r) =>
           "<tr><td>" +
           vlink(r.v) +
-          '</td><td class="num">' +
+          '</td><td class="num" data-label="收录">' +
           r.n +
-          '</td><td class="num">' +
+          '</td><td class="num" data-label="首发">' +
           r.first +
-          '</td><td class="num">' +
+          '</td><td class="num" data-label="最近">' +
           r.last +
-          '</td><td class="num">' +
+          '</td><td class="num" data-label="开放权重">' +
           r.open +
-          "</td><td>" +
+          '</td><td data-label="地区">' +
           r.region +
           "</td></tr>"
       )
@@ -686,11 +793,11 @@ export function renderAnalysis(): string {
         return (
           "<tr><td>" +
           t +
-          '</td><td class="num">' +
+          '</td><td class="num" data-label="国产">' +
           a +
-          '</td><td class="num">' +
+          '</td><td class="num" data-label="海外">' +
           (rows.length - a) +
-          '</td><td class="num">' +
+          '</td><td class="num" data-label="合计">' +
           rows.length +
           "</td></tr>"
         );
@@ -850,6 +957,35 @@ export function renderAnalysis(): string {
     barsHTML(licCount, opens.length) +
     "</div>" +
     "</div>" +
+    (openWithParams.length
+      ? '<div class="an-card" style="margin-top:16px"><h3>开放权重模型参数排行</h3>' +
+        '<p class="an-note">' +
+        opens.length +
+        " 个开放权重模型里，有 <b>" +
+        openWithParams.length +
+        "</b> 个公布了参数规模，下面按参数量从大到小取前十。</p>" +
+        '<ol class="an-rank">' +
+        openParamTop
+          .map(
+            (x) =>
+              "<li><b>" +
+              fmtParams(x.v) +
+              "</b>" +
+              '<a href="' +
+              modelUrl(x.m.slug) +
+              '">' +
+              mmark(x.m) +
+              esc(x.m.name) +
+              "</a>" +
+              "<span>" +
+              esc(x.m.vendor) +
+              " · " +
+              esc(x.m.license) +
+              "</span></li>"
+          )
+          .join("") +
+        "</ol></div>"
+      : "") +
     "</div>" +
     /* V */
     '<div class="an-sec">' +
