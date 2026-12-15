@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ModelLog · 模型年鉴">
+  <title>ModelLog · 模型年鉴</title>
+  <!-- 单色版：跟随 currentColor，时间轴与节点挖空，用于打印/水印 -->
+  <defs><mask id="cut"><rect width="64" height="64" fill="#fff"/><path d="M13 30.5H51" stroke="#000" stroke-width="2.1" stroke-linecap="round"/><circle cx="18.32" cy="30.5" r="2.5" fill="#000"/><circle cx="27.44" cy="30.5" r="2.5" fill="#000"/><circle cx="36.56" cy="30.5" r="2.5" fill="#000"/><circle cx="45.68" cy="30.5" r="3.4" fill="#000"/></mask></defs>
+  <g mask="url(#cut)">
+    <path d="M5 45.3C18.08 43.9 21.92 47.3 32 48.7C42.08 47.3 45.92 43.9 59 45.3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M8 16C18.08 13.2 21.92 17.2 31.3 20V44.7C21.92 43.3 18.08 41.1 8 42.5Z" fill="currentColor"/><path d="M56 16C45.92 13.2 42.08 17.2 32.7 20V44.7C42.08 43.3 45.92 41.1 56 42.5Z" fill="currentColor"/>
+  </g>
+</svg>
