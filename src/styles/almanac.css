@@ -498,7 +498,6 @@
   font-size: 15px;
 }
 #model-almanac .an-note a .mmark,
-#model-almanac .an-rank li a .mmark,
 #model-almanac .vchip .mmark,
 #model-almanac .vchip .mmark-fallback {
   width: 15px;
@@ -507,8 +506,7 @@
   vertical-align: -2px;
 }
 /* 正文里的链接是 inline 排版，Logo 需要自己留一点右侧间距 */
-#model-almanac .an-note a .mmark,
-#model-almanac .an-rank li a .mmark {
+#model-almanac .an-note a .mmark {
   margin-right: 5px;
 }
 #model-almanac .vendor {
@@ -684,94 +682,6 @@
 #model-almanac .an-table tbody tr:hover td {
   background: var(--m-hover);
 }
-#model-almanac .an-rank {
-  list-style: none;
-  counter-reset: rk;
-}
-#model-almanac .an-rank li {
-  counter-increment: rk;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--m-line-soft);
-  font-size: 14px;
-}
-#model-almanac .an-rank li:last-child {
-  border-bottom: 0;
-}
-#model-almanac .an-rank li::before {
-  content: counter(rk);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: var(--m-brand-soft);
-  color: var(--m-brand-ink);
-  font-size: 12.5px;
-  font-weight: 700;
-  flex: 0 0 auto;
-}
-#model-almanac .an-rank li b {
-  font-size: 15px;
-  min-width: 60px;
-  color: var(--m-ink);
-  font-variant-numeric: tabular-nums;
-}
-#model-almanac .an-rank li a {
-  color: var(--m-ink);
-  font-weight: 600;
-}
-#model-almanac .an-rank li a:hover {
-  color: var(--m-brand-ink);
-}
-#model-almanac .an-rank li span {
-  font-size: 13px;
-  color: var(--m-muted);
-}
-#model-almanac .an-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-#model-almanac .an-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}#model-almanac .an-fact {
-  background: var(--m-card);
-  border: 1px solid var(--m-line);
-  border-radius: 12px;
-  padding: 16px 18px;
-  min-width: 0;
-  box-shadow: var(--m-shadow);
-}
-#model-almanac .an-fact i {
-  font-style: normal;
-  display: block;
-  font-size: 13px;
-  color: var(--m-muted);
-}
-#model-almanac .an-fact b {
-  display: block;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--m-ink);
-  margin-top: 6px;
-  line-height: 1.4;
-}
-#model-almanac .an-fact b a:hover {
-  color: var(--m-brand-ink);
-}
-#model-almanac .an-fact span {
-  display: block;
-  font-size: 13px;
-  color: var(--m-muted);
-  margin-top: 4px;
-}
 
 /* ===== 口径说明 ===== */
 #model-almanac .rules {
@@ -905,11 +815,6 @@
 #model-almanac .vchip .vmark {
   width: 16px;
   height: 16px;
-}
-#model-almanac .vchip-sub {
-  font-size: 12px;
-  opacity: 0.7;
-  margin-left: 2px;
 }
 #model-almanac .vpage-list {
   margin-top: 8px;
@@ -1089,11 +994,6 @@
   background: transparent;
   color: var(--m-ok);
   border: 1px solid var(--m-ok);
-}
-#model-almanac .b-new {
-  background: var(--m-brand);
-  color: var(--m-on-brand);
-  font-weight: 600;
 }
 #model-almanac .b-tier {
   font-weight: 500;
@@ -1340,12 +1240,6 @@
   gap: 16px;
   flex-wrap: wrap;
 }
-#model-almanac footer .fnote {
-  font-size: 13px;
-  line-height: 1.9;
-  color: var(--m-muted);
-  max-width: 520px;
-}
 #model-almanac footer .fvol {
   font-size: 13px;
   color: var(--m-muted);
@@ -1396,9 +1290,6 @@
   #model-almanac .an-cols {
     grid-template-columns: 1fr;
   }
-  #model-almanac .an-facts {
-    grid-template-columns: 1fr 1fr;
-  }
   #model-almanac .dbody {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -1433,9 +1324,6 @@
   }
   #model-almanac .brow {
     grid-template-columns: 92px minmax(0, 1fr) 30px;
-  }
-  #model-almanac .an-facts {
-    grid-template-columns: 1fr 1fr;
   }
   #model-almanac .row {
     grid-template-columns: 44px minmax(0, 1fr);
@@ -1581,22 +1469,12 @@
   #model-almanac .an-table tbody tr:hover td {
     background: none;
   }
-
-  /* 未核对模型的长名字胶囊在极窄屏允许折行，避免把页面撑宽 */
-  #model-almanac .an-chips .vchip {
-    max-width: 100%;
-    white-space: normal;
-  }
 }
 
 @media (max-width: 480px) {
   /* 标签收窄一点，360px 宽也能两行排完，不占三行 */
   #model-almanac .model-tab {
     padding: 6px 8px;
-  }
-  /* 「几个第一名」在手机上一列展示，长模型名不会被挤成三行 */
-  #model-almanac .an-facts {
-    grid-template-columns: 1fr;
   }
   /* 公司列表：极窄屏隐藏地区，把宽度留给公司名与收录数 */
   #model-almanac .co-row {
