@@ -490,11 +490,6 @@ export function renderTimeline(): string {
   return (
     '<section class="wrap cover">' +
     '<h1 class="sr-only">模型年鉴</h1>' +
-    '<div class="legend">' +
-    '<span class="lg-ga"><i></i>正式版：已经完全开放</span>' +
-    '<span class="lg-pv"><i></i>预览版：已能用，但还在试用</span>' +
-    '<span class="lg-new"><i></i>最近 7 天新收录</span>' +
-    "</div>" +
     '<div class="vt" id="model-timeline" role="tabpanel" aria-labelledby="model-tab-all">' +
     timeline +
     "</div>" +

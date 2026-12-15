@@ -206,36 +206,6 @@
   color: var(--m-muted);
 }
 
-/* 图例：颜色是什么意思，先说清楚 */
-#model-almanac .legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin-top: 18px;
-  font-size: 13px;
-  color: var(--m-text);
-}
-#model-almanac .legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-#model-almanac .legend i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex: 0 0 auto;
-}
-#model-almanac .legend .lg-ga i {
-  background: var(--m-ok);
-}
-#model-almanac .legend .lg-pv i {
-  background: var(--m-amber);
-}
-#model-almanac .legend .lg-new i {
-  background: var(--m-brand);
-}
-
 /* 模型分类：直接放进顶栏，与品牌、导航同一行；放不下时横向滑动 */
 #model-almanac .model-tabs {
   display: flex;
@@ -281,7 +251,7 @@
 #model-almanac .vt {
   position: relative;
   max-width: 760px;
-  margin: 28px auto 0;
+  margin: 10px auto 0;
 }
 #model-almanac .vt-month {
   margin: 0 0 10px;
@@ -1546,10 +1516,6 @@
   #model-almanac .tool-faq {
     padding: 0 18px 32px;
   }
-  /* 分类标签在窄屏换行铺开，不再藏进横向滚动条：手机上也能一眼看到全部筛选项 */
-  #model-almanac .model-tab {
-    min-height: 40px;
-  }
 
   /* 厂商切换条：窄屏改为单行横向滚动，避免 20 多个胶囊占掉半屏 */
   #model-almanac .vchip-row {
@@ -1686,6 +1652,10 @@
     font-size: 13px;
     padding: 0 8px;
   }
+  /* 标签收窄一点，360px 宽也能两行排完，不占三行 */
+  #model-almanac .model-tab {
+    padding: 6px 8px;
+  }
   /* 「几个第一名」在手机上一列展示，长模型名不会被挤成三行 */
   #model-almanac .an-facts {
     grid-template-columns: 1fr;
@@ -1693,19 +1663,32 @@
 }
 
 /* 顶栏里同时放品牌、分类标签和导航，窄屏一行放不下就把标签折到第二行 */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   #model-almanac .hd {
+    /* 标签折行后顶栏变高，不再吸顶，避免长期占掉手机屏幕 */
+    position: static;
     height: auto;
     flex-wrap: wrap;
     padding: 0 18px;
   }
+  #model-almanac .brand,
+  #model-almanac nav a {
+    min-height: 40px;
+  }
+  #model-almanac nav a {
+    display: inline-flex;
+    align-items: center;
+  }
   #model-almanac .model-tabs {
     order: 3;
     flex: 0 0 100%;
+    flex-wrap: wrap;
     margin: 0 -18px;
     padding: 0 18px 6px;
+    /* 折行铺开，全部筛选项都看得见，不再依赖隐藏的横向滚动 */
+    overflow-x: visible;
   }
   #model-almanac .model-tab {
-    min-height: 36px;
+    min-height: 40px;
   }
 }
