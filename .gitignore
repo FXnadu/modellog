@@ -3,3 +3,12 @@ dist/
 .astro/
 .DS_Store
 *.log
+
+# 本地验证截图与工作记忆
+.shots/
+.workbuddy/
+
+# 数据审计备份（仅本地保留，不入库）
+src/data/*.bak
+src/data/*.bak2
+src/data/*.bak3

@@ -143,6 +143,10 @@
   color: var(--m-on-brand);
   font-weight: 600;
 }
+/* TabBar 图标：桌面端隐藏，只显示文字；小程序式底栏在窄屏才显示图标 */
+#model-almanac nav a .tab-ico {
+  display: none;
+}
 
 /* ===== 页头（时间轴 / 分析 / 详情 / 厂商共用） ===== */
 /* 只设上下内边距，左右仍用 .wrap 的留白，窄屏下内容才不会贴边 */
@@ -468,13 +472,21 @@
   font-weight: 700;
   line-height: 1;
 }
-/* 模型名与 Logo 对齐：年表、编年卡片、详情页 */
+/* 模型名与 Logo 对齐：年表、编年卡片、详情页
+   inline-flex 里的长名字在极窄屏无法折行，用 min-width:0 + anywhere 兜底，避免撑破容器 */
 #model-almanac .vt-name,
 #model-almanac .chead h3,
 #model-almanac .dhead h1 {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  max-width: 100%;
+}
+#model-almanac .dhead h1 {
+  overflow-wrap: anywhere;
+}
+#model-almanac .vpage-meta h1 {
+  overflow-wrap: anywhere;
 }
 #model-almanac .dhead h1 {
   gap: 12px;
@@ -926,6 +938,10 @@
   font-size: 15px;
   font-weight: 600;
   color: var(--m-ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 #model-almanac .co-region {
   font-size: 13px;
@@ -1037,10 +1053,6 @@
   font-weight: 700;
   color: var(--m-ink);
   line-height: 1.35;
-}
-#model-almanac .no {
-  font-size: 12px;
-  color: var(--m-muted);
 }
 #model-almanac .badge {
   display: inline-flex;
@@ -1158,10 +1170,6 @@
   border-bottom: 1px solid var(--m-line);
   padding-bottom: 18px;
 }
-#model-almanac .dno {
-  font-size: 13px;
-  color: var(--m-muted);
-}
 #model-almanac .dhead h1 {
   font-size: clamp(28px, 4vw, 40px);
   font-weight: 700;
@@ -1274,45 +1282,6 @@
 #model-almanac .frow .fv {
   padding: 10px 14px;
   color: var(--m-ink);
-}
-#model-almanac .cite {
-  margin-top: 24px;
-  background: var(--m-card);
-  border: 1px solid var(--m-line);
-  border-radius: 12px;
-  padding: 14px 16px;
-}
-#model-almanac .cite .ch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-#model-almanac .cite .ch span {
-  font-size: 13px;
-  color: var(--m-muted);
-}
-#model-almanac .cite button {
-  font-family: inherit;
-  font-size: 13px;
-  padding: 5px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--m-line);
-  background: var(--m-card);
-  color: var(--m-text);
-  cursor: pointer;
-  transition: border-color 0.16s, color 0.16s;
-}
-#model-almanac .cite button:hover {
-  border-color: var(--m-brand);
-  color: var(--m-brand-ink);
-}
-#model-almanac .cite p {
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--m-text);
-  word-break: break-all;
 }
 #model-almanac .srcbox {
   margin-top: 16px;
@@ -1459,23 +1428,6 @@
     padding-top: 30px;
     padding-bottom: 6px;
   }
-  #model-almanac .brand span {
-    display: none;
-  }
-  #model-almanac .brand {
-    min-height: 40px;
-  }
-  #model-almanac nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    font-size: 13.5px;
-    padding: 0 10px;
-  }
-  #model-almanac .hd {
-    height: 54px;
-    padding: 0 18px;
-  }
   #model-almanac .rules {
     padding: 18px;
   }
@@ -1508,10 +1460,6 @@
   }
   #model-almanac .back {
     min-height: 40px;
-  }
-  #model-almanac .cite button {
-    min-height: 40px;
-    padding: 0 14px;
   }
   #model-almanac .tool-faq {
     padding: 0 18px 32px;
@@ -1642,16 +1590,6 @@
 }
 
 @media (max-width: 480px) {
-  #model-almanac .hd {
-    gap: 8px;
-  }
-  #model-almanac nav {
-    gap: 2px;
-  }
-  #model-almanac nav a {
-    font-size: 13px;
-    padding: 0 8px;
-  }
   /* 标签收窄一点，360px 宽也能两行排完，不占三行 */
   #model-almanac .model-tab {
     padding: 6px 8px;
@@ -1660,35 +1598,257 @@
   #model-almanac .an-facts {
     grid-template-columns: 1fr;
   }
+  /* 公司列表：极窄屏隐藏地区，把宽度留给公司名与收录数 */
+  #model-almanac .co-row {
+    grid-template-columns: 20px minmax(0, 1fr) 68px;
+  }
+  #model-almanac .co-region {
+    display: none;
+  }
 }
 
-/* 顶栏里同时放品牌、分类标签和导航，窄屏一行放不下就把标签折到第二行 */
-@media (max-width: 980px) {
+/* ===== 小程序式布局（窄屏）：顶部居中标题栏 + 底部固定 TabBar =====
+   顶栏：品牌主名居中、副标隐藏；分类标签另起一行横滑（仅首页有），整体吸顶。
+   主导航：脱离顶栏，固定在屏幕底部三等分，图标在上文字在下，适配全面屏安全区。 */
+@media (max-width: 820px) {
   #model-almanac .hd {
-    /* 标签折行后顶栏变高，不再吸顶，避免长期占掉手机屏幕 */
-    position: static;
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 52px;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0;
+    /* 小程序导航栏用实色：同时避免 backdrop-filter 创建包含块，
+       否则底部 TabBar 的 fixed 会相对顶栏而非视口定位 */
+    background: var(--m-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* 顶部标题栏：品牌主名水平居中 */
+  #model-almanac .brand {
+    order: 1;
+    flex: 0 0 100%;
+    justify-content: center;
+    min-height: 52px;
+    margin: 0;
+  }
+  #model-almanac .brand span {
+    display: none;
+  }
+
+  /* 分类标签：标题栏下方独占一行，单行横向滑动 */
+  #model-almanac .model-tabs {
+    order: 2;
+    flex: 0 0 100%;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0 18px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #model-almanac .model-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  #model-almanac .model-tab {
+    min-height: 38px;
+  }
+
+  /* ===== 底部 TabBar：图标 + 文字，三等分，固定吸底 ===== */
+  #model-almanac nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    background: var(--m-bg);
+    background: color-mix(in srgb, var(--m-bg) 92%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 0;
+    border-top: 1px solid var(--m-line);
+    border-radius: 0;
+    box-shadow: none;
+    /* 全面屏底部安全区，留白落在内容之后 */
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  #model-almanac nav a {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 56px;
+    padding: 6px 0 5px;
+    border-radius: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--m-muted);
+    -webkit-tap-highlight-color: transparent;
+  }
+  #model-almanac nav a .tab-ico {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+  }
+  /* 小程序式激活态：图标与主色文字高亮，不用实心背景 */
+  #model-almanac nav a.on {
+    background: transparent;
+    color: var(--m-brand-ink);
+    font-weight: 600;
+  }
+  #model-almanac nav a.on .tab-ico {
+    stroke-width: 2.2;
+  }
+  /* 正文底部留白，避免固定 TabBar 盖住最后的 FAQ / 页脚 */
+  #model-almanac {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ===== 手机/平板时间线：卡片列表式 =====
+   去掉竖轴与圆点，每条模型独立成卡：
+   主行 = Logo + 模型名 + 状态徽章；次行 = 日期 · 厂商（浅色小字）。
+   日期统一由 data-date-label 显示，同日多条也各自完整呈现，不再依赖竖轴串联。 */
+@media (max-width: 820px) {
+  #model-almanac .vt {
+    max-width: none;
+    margin-top: 2px;
+  }
+
+  /* 月份：分节标题 */
+  #model-almanac .vt-month {
+    margin-bottom: 18px;
+  }
+  #model-almanac .vt-mhead {
+    padding: 14px 2px 10px;
+  }
+  #model-almanac .vt-mtag {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    gap: 9px;
+  }
+  #model-almanac .vt-mtag h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--m-ink);
+  }
+  #model-almanac .vt-count {
+    font-size: 11.5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--m-hover);
+  }
+
+  /* 列表：卡片间距 */
+  #model-almanac .vt-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  /* 卡片本体：两行网格 */
+  #model-almanac .vt-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 6px;
+    padding: 12px 14px;
+    background: var(--m-card);
+    border: 1px solid var(--m-line);
+    border-radius: 12px;
+    box-shadow: var(--m-shadow);
+  }
+  #model-almanac .vt-item:hover {
+    background: var(--m-card);
+    border-color: var(--m-brand);
+  }
+  /* 竖轴与圆点：卡片式不再需要 */
+  #model-almanac .vt-item::before,
+  #model-almanac .vt-list > .vt-item.is-filter-first::before,
+  #model-almanac .vt-list > .vt-item.is-filter-last::before {
+    display: none;
+  }
+  #model-almanac .vt-dot {
+    display: none !important;
+  }
+
+  /* 主行：Logo + 模型名 + 状态徽章 */
+  #model-almanac .vt-body {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    gap: 8px;
+  }
+  #model-almanac .vt-name {
+    font-size: 15.5px;
+  }
+
+  /* 次行：日期 · 厂商（浅色小字） */
+  #model-almanac .vt-date {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  #model-almanac .vt-date::after {
+    content: attr(data-date-label) " ·";
+    font-size: 12px;
+    color: var(--m-muted);
+  }
+  #model-almanac .vt-who {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    gap: 5px;
+    max-width: 100%;
+  }
+  #model-almanac .vt-vendor {
+    font-size: 12px;
+  }
+  #model-almanac .vt-who .vmark,
+  #model-almanac .vt-who .vmark-fallback {
+    width: 14px;
+    height: 14px;
+    font-size: 9px;
+  }
+}
+
+/* ===== 821–999px：顶栏断档区间 =====
+   此区间三段（品牌 + 7 个分类标签 + 导航）一行放不下，标签会被裁切成半截。
+   恢复两行：首行品牌 + 导航（导航靠右），分类标签折到第二行完整铺开；保持吸顶。
+   与 ≤820px 小程序块互斥，互不影响。 */
+@media (min-width: 821px) and (max-width: 999px) {
+  #model-almanac .hd {
     height: auto;
     flex-wrap: wrap;
-    padding: 0 18px;
+    gap: 0 16px;
+    padding-top: 8px;
   }
-  #model-almanac .brand,
-  #model-almanac nav a {
-    min-height: 40px;
+  #model-almanac .brand {
+    min-height: 44px;
   }
-  #model-almanac nav a {
-    display: inline-flex;
-    align-items: center;
+  #model-almanac nav {
+    margin-left: auto;
+    min-height: 44px;
   }
   #model-almanac .model-tabs {
     order: 3;
     flex: 0 0 100%;
-    flex-wrap: wrap;
-    margin: 0 -18px;
-    padding: 0 18px 6px;
-    /* 折行铺开，全部筛选项都看得见，不再依赖隐藏的横向滚动 */
     overflow-x: visible;
-  }
-  #model-almanac .model-tab {
-    min-height: 40px;
+    padding-bottom: 8px;
   }
 }

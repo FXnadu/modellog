@@ -5,7 +5,6 @@ import data from "../data/models.json";
 import { SITE } from "../config";
 
 export interface Model {
-  no: string;
   slug: string;
   name: string;
   vendor: string;
@@ -301,9 +300,7 @@ VENDORS.forEach((v) => {
 export const vendorBySlug = (slug: string): string | undefined => BY_VSLUG[slug];
 export const modelBySlug = (slug: string): Model | undefined => BY_SLUG[slug];
 export const modelsOfVendor = (v: string): Model[] =>
-  MODELS.filter((m) => m.vendor === v).sort(
-    (a, b) => b.announced.localeCompare(a.announced) || a.no.localeCompare(b.no)
-  );
+  MODELS.filter((m) => m.vendor === v).sort((a, b) => b.announced.localeCompare(a.announced));
 
 /* 厂商名 + Logo 的可点击形态：点了进该厂商的专属编年页 */
 function vlink(v: string): string {
@@ -406,7 +403,7 @@ export function renderTimeline(): string {
       // 月内同样按公告日倒序，保持与月份分组一致的「最新在上」
       const items = groups[k]
         .slice()
-        .sort((a, b) => b.announced.localeCompare(a.announced) || a.no.localeCompare(b.no));
+        .sort((a, b) => b.announced.localeCompare(a.announced));
       // 同一天发布的多个模型只在首条标日期，后续留空但保留列宽，模型名仍对齐
       let prevDate = "";
       const rows = items
@@ -641,7 +638,7 @@ export function renderAnalysis(): string {
   const cn = MODELS.filter((m) => m.region === "国产").length;
   const verified = MODELS.filter((m) => m.verified).length;
   const unverified = MODELS.filter((m) => !m.verified).sort((a, b) => b.announced.localeCompare(a.announced));
-  const byDate = MODELS.slice().sort((a, b) => a.announced.localeCompare(b.announced) || a.no.localeCompare(b.no));
+  const byDate = MODELS.slice().sort((a, b) => a.announced.localeCompare(b.announced));
   const earliest = byDate[0];
   const latest = byDate[byDate.length - 1];
 
@@ -1046,7 +1043,6 @@ export function renderAnalysis(): string {
     "<li><b>不收什么</b>：只是预告还没发布的、纯研究演示的、靠传闻或泄露来的。这里是档案，只收已经发布、能查证的。</li>" +
     "<li><b>日期怎么算</b>：排序只看官方宣布的那一天。接口开放、权重开源、下线这些日子另外单独记，不混在一起。</li>" +
     "<li><b>查不到怎么办</b>：一律写「未公布」，不猜、不用第三方估算补。宁可空着，也不要写错。</li>" +
-    "<li><b>编号规则</b>：按发布时间从早到晚编号（三位数），编号固定不变，方便引用。</li>" +
     "<li><b>来源分级</b>：每条都标了来源等级——官方来源 / 媒体整理 / 平台收录 / 来源待补。「已核对」表示已对照官方原文逐条检查过；没核对的字段可能不准，引用前请自己再查一遍。</li>" +
     "<li><b>图标说明</b>：公司名前的 Logo 表示公司，模型名前的 Logo 表示模型或产品线，两者分开（例如阿里公司用阿里云标识，千问模型用千问标识）。优先直接引用厂商官网的品牌图形，其余取自公开图标服务，商标归各公司所有；断网时改用本地备份。类型小图标是本页面自己画的。</li>" +
     "</ol>" +
@@ -1094,9 +1090,7 @@ function chronicleHTML(list: Model[]): string {
             '<div class="rbody"><div class="card" data-slug="' +
             m.slug +
             '">' +
-            '<div class="chead"><span class="no">编号 ' +
-            m.no +
-            "</span><h3>" +
+            '<div class="chead"><h3>' +
             mmark(m) +
             m.name +
             "</h3>" +
@@ -1213,28 +1207,10 @@ export function renderDetail(slug: string): string {
       ? '<div class="ditem' + (on ? " on" : "") + '"><b>' + date + "</b><span>" + label + "</span></div>"
       : '<div class="ditem none"><b>未公布</b><span>' + label + "</span></div>";
 
-  const citation =
-    "模型年鉴，编号 " +
-    m.no +
-    "「" +
-    m.name +
-    "」，" +
-    SITE.name +
-    "，" +
-    VOLUME.cut +
-    "。" +
-    SITE.url +
-    "/models/" +
-    m.slug +
-    "/";
-
   return (
     '<section class="wrap detail">' +
     '<a class="back" href="/"><span>←</span><span>返回时间轴</span></a>' +
     '<div class="dhead">' +
-    '<div class="dno">编号 ' +
-    m.no +
-    "</div>" +
     "<h1>" +
     mmark(m) +
     esc(m.name) +
@@ -1287,12 +1263,6 @@ export function renderDetail(slug: string): string {
     '<div class="frow"><span class="fk">状态</span><span class="fv">' +
     m.status +
     "</span></div>" +
-    "</div>" +
-    '<div class="cite">' +
-    '<div class="ch"><span>引用格式</span><button type="button" id="copyBtn">复制</button></div>' +
-    '<p id="citeText">' +
-    citation +
-    "</p>" +
     "</div>" +
     srcHTML(m) +
     "</div>" +
