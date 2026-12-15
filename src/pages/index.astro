@@ -2,10 +2,11 @@
 import Base from "../layouts/Base.astro";
 import { SITE } from "../config";
 import { FAQ } from "../lib/content";
-import { renderTimeline } from "../lib/render";
+import { renderModelTabs, renderTimeline } from "../lib/render";
 ---
 
 <Base title={SITE.title} description={SITE.description} path="/" faq={FAQ}>
+  <Fragment slot="tabs" set:html={renderModelTabs()} />
   <Fragment set:html={renderTimeline()} />
 </Base>
 

@@ -192,7 +192,8 @@
 }
 #model-almanac .stat b {
   display: block;
-  font-size: 24px;
+  /* 极窄屏（320px）下自动缩一点，保证「125 / 134」这类数值不折行 */
+  font-size: clamp(20px, 6.4vw, 24px);
   font-weight: 700;
   line-height: 1.2;
   color: var(--m-ink);
@@ -235,23 +236,29 @@
   background: var(--m-brand);
 }
 
-/* 模型分类：与时间轴同宽，窄屏横向滑动 */
+/* 模型分类：直接放进顶栏，与品牌、导航同一行；放不下时横向滑动 */
 #model-almanac .model-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 760px;
-  margin: 22px auto 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+  margin: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#model-almanac .model-tabs::-webkit-scrollbar {
+  display: none;
 }
 #model-almanac .model-tab {
   flex: 0 0 auto;
-  padding: 7px 13px;
+  padding: 6px 10px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
   color: var(--m-text);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
   white-space: nowrap;
   cursor: pointer;
@@ -1409,7 +1416,34 @@
 #model-almanac .tool-faq {
   max-width: 1120px;
   margin: 40px auto 0;
-  padding: 0 24px;
+  padding: 0 24px 40px;
+}
+#model-almanac .tool-faq-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--m-ink);
+  margin-bottom: 12px;
+}
+#model-almanac .tool-faq-list {
+  border-top: 1px solid var(--m-line);
+}
+#model-almanac .tool-faq-item {
+  border-bottom: 1px solid var(--m-line-soft);
+}
+#model-almanac .tool-faq-q {
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--m-ink);
+  cursor: pointer;
+}
+#model-almanac .tool-faq-a {
+  padding: 0 0 14px;
+  max-width: 780px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--m-text);
 }
 
 /* ===== 窄屏 ===== */
@@ -1458,9 +1492,15 @@
   #model-almanac .brand span {
     display: none;
   }
+  #model-almanac .brand {
+    min-height: 40px;
+  }
   #model-almanac nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
     font-size: 13.5px;
-    padding: 6px 10px;
+    padding: 0 10px;
   }
   #model-almanac .hd {
     height: 54px;
@@ -1496,19 +1536,19 @@
   #model-almanac .chead h3 {
     font-size: 16px;
   }
+  #model-almanac .back {
+    min-height: 40px;
+  }
+  #model-almanac .cite button {
+    min-height: 40px;
+    padding: 0 14px;
+  }
   #model-almanac .tool-faq {
-    padding: 0 18px;
+    padding: 0 18px 32px;
   }
-  #model-almanac .model-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: 20px -18px 0;
-    padding: 0 18px 6px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  #model-almanac .model-tabs::-webkit-scrollbar {
-    display: none;
+  /* 分类标签在窄屏换行铺开，不再藏进横向滚动条：手机上也能一眼看到全部筛选项 */
+  #model-almanac .model-tab {
+    min-height: 40px;
   }
 
   /* 厂商切换条：窄屏改为单行横向滚动，避免 20 多个胶囊占掉半屏 */
@@ -1525,9 +1565,13 @@
   }
   #model-almanac .vchip {
     flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 13px;
   }
+}
 
-  /* 时间轴窄屏：日期与模型名同一行，厂商折到模型名下方 */
+/* 手机：日期与模型名同一行，厂商折到模型名下方；更宽的窗口仍保留三列，避免右侧大片空白 */
+@media (max-width: 640px) {
   #model-almanac .vt-item {
     grid-template-columns: 66px minmax(0, 1fr);
     row-gap: 3px;
@@ -1640,6 +1684,28 @@
   }
   #model-almanac nav a {
     font-size: 13px;
-    padding: 6px 8px;
+    padding: 0 8px;
+  }
+  /* 「几个第一名」在手机上一列展示，长模型名不会被挤成三行 */
+  #model-almanac .an-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 顶栏里同时放品牌、分类标签和导航，窄屏一行放不下就把标签折到第二行 */
+@media (max-width: 900px) {
+  #model-almanac .hd {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 0 18px;
+  }
+  #model-almanac .model-tabs {
+    order: 3;
+    flex: 0 0 100%;
+    margin: 0 -18px;
+    padding: 0 18px 6px;
+  }
+  #model-almanac .model-tab {
+    min-height: 36px;
   }
 }

@@ -119,6 +119,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
             <strong>模型年鉴</strong>
             <span>{SITE.name}</span>
           </a>
+          <slot name="tabs" />
           <nav>
             <a href="/" class:list={[{ on: active === "home" }]}>时间轴</a>
             <a href="/companies/" class:list={[{ on: active === "companies" }]}>公司</a>

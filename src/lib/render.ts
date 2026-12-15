@@ -367,6 +367,30 @@ const MODEL_TABS: Array<[string, string]> = [
   ["closed", "闭源模型"],
 ];
 
+/* 分类标签：并入顶栏，与品牌、导航同处一行 */
+export function renderModelTabs(): string {
+  return (
+    '<div class="model-tabs" role="tablist" aria-label="模型分类">' +
+    MODEL_TABS.map(
+      ([value, label], index) =>
+        '<button class="model-tab' +
+        (index === 0 ? " on" : "") +
+        '" type="button" role="tab" id="model-tab-' +
+        value +
+        '" data-filter="' +
+        value +
+        '" aria-controls="model-timeline" aria-selected="' +
+        (index === 0) +
+        '" tabindex="' +
+        (index === 0 ? 0 : -1) +
+        '">' +
+        label +
+        "</button>"
+    ).join("") +
+    "</div>"
+  );
+}
+
 export function renderTimeline(): string {
   // 按月分组（公告日倒序），用一条连续的竖线串起整卷记录
   const groups: Record<string, Model[]> = {};
@@ -466,24 +490,6 @@ export function renderTimeline(): string {
   return (
     '<section class="wrap cover">' +
     '<h1 class="sr-only">模型年鉴</h1>' +
-    '<div class="model-tabs" role="tablist" aria-label="模型分类">' +
-    MODEL_TABS.map(
-      ([value, label], index) =>
-        '<button class="model-tab' +
-        (index === 0 ? " on" : "") +
-        '" type="button" role="tab" id="model-tab-' +
-        value +
-        '" data-filter="' +
-        value +
-        '" aria-controls="model-timeline" aria-selected="' +
-        (index === 0) +
-        '" tabindex="' +
-        (index === 0 ? 0 : -1) +
-        '">' +
-        label +
-        "</button>"
-    ).join("") +
-    "</div>" +
     '<div class="legend">' +
     '<span class="lg-ga"><i></i>正式版：已经完全开放</span>' +
     '<span class="lg-pv"><i></i>预览版：已能用，但还在试用</span>' +
