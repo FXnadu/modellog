@@ -114,19 +114,17 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
   <body>
     <main>
       <section class="tool" id="model-almanac">
-        <header>
-          <div class="wrap hd">
-            <a class="brand" href="/">
-              <strong>模型年鉴</strong>
-              <span>{SITE.name}</span>
-            </a>
-            <nav>
-              <a href="/" class:list={[{ on: active === "home" }]}>时间轴</a>
-              <a href="/companies/" class:list={[{ on: active === "companies" }]}>公司</a>
-              <a href="/analysis/" class:list={[{ on: active === "analysis" }]}>数据分析</a>
-            </nav>
-          </div>
-        </header>
+        <div class="hd">
+          <a class="brand" href="/">
+            <strong>模型年鉴</strong>
+            <span>{SITE.name}</span>
+          </a>
+          <nav>
+            <a href="/" class:list={[{ on: active === "home" }]}>时间轴</a>
+            <a href="/companies/" class:list={[{ on: active === "companies" }]}>公司</a>
+            <a href="/analysis/" class:list={[{ on: active === "analysis" }]}>数据分析</a>
+          </nav>
+        </div>
 
         <slot />
 

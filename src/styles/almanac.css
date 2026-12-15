@@ -85,22 +85,22 @@
 }
 
 /* ===== 顶栏 ===== */
-#model-almanac header {
+#model-almanac .hd {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: var(--m-bg);
-  background: color-mix(in srgb, var(--m-bg) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--m-line);
-}
-#model-almanac .hd {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 60px;
   gap: 16px;
+  /* 顶栏占满整行，内边距把内容对齐到 1120px 栏宽 */
+  padding: 0 max(24px, calc((100% - 1072px) / 2));
+  background: var(--m-bg);
+  background: color-mix(in srgb, var(--m-bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--m-line);
 }
 #model-almanac .brand {
   display: flex;
@@ -1464,6 +1464,7 @@
   }
   #model-almanac .hd {
     height: 54px;
+    padding: 0 18px;
   }
   #model-almanac .rules {
     padding: 18px;
