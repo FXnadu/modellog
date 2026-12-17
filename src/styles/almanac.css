@@ -1831,4 +1831,17 @@
     background: var(--m-card);
     box-shadow: 0 8px 20px -14px rgba(43, 38, 34, 0.45);
   }
+  /* 下滚收起 header，上滚滑回来（整块，含下面的分类胶囊栏） */
+  #model-almanac .hd {
+    transition: transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  #model-almanac .hd.is-hidden {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #model-almanac .hd {
+    transition: none;
+  }
 }
