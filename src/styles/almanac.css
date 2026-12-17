@@ -1781,5 +1781,27 @@
   }
 }
 
-/* ===== 821–999px：顶栏保持一行 =====
-   品牌 + 分类胶囊 + 导航挤在同一行，分类放不下就在条内横向滑动，不再折行成两栏。 */
+/* ===== 821–999px：顶栏回到两行 =====
+   品牌 + 导航占首行，7 个分类胶囊折到第二行整行铺开；保持吸顶。
+   与 ≤820px 小程序块互斥，互不影响。 */
+@media (min-width: 821px) and (max-width: 999px) {
+  #model-almanac .hd {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-top: 8px;
+  }
+  #model-almanac .brand {
+    min-height: 44px;
+  }
+  #model-almanac nav {
+    margin-left: auto;
+    min-height: 44px;
+  }
+  #model-almanac .model-tabs {
+    order: 3;
+    flex: 0 0 100%;
+    overflow-x: visible;
+    padding-bottom: 8px;
+  }
+}
