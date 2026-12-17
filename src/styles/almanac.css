@@ -1781,28 +1781,54 @@
   }
 }
 
-/* ===== ≥821px：顶栏固定两行 =====
-   首行 品牌 + 导航，第二行 7 个分类胶囊整行铺开。
-   分类与导航是两套东西（筛选 vs 页面导航），必须分成两块，不挤在同一行。
+/* ===== ≥821px：顶栏与分类胶囊分成两块 =====
+   首行 60px 顶栏只留品牌 + 页面导航（时间轴/公司/数据分析）；
+   分类胶囊脱离顶栏底色，单独做成一条浮动胶囊栏，居中压到正文 760 列上，
+   视觉上属于内容筛选，不再和顶栏导航混在一个色块里。
    与 ≤820px 小程序块互斥，互不影响。 */
 @media (min-width: 821px) {
   #model-almanac .hd {
     height: auto;
     flex-wrap: wrap;
     gap: 0 16px;
-    padding-top: 8px;
+    background: transparent;
+    border-bottom: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
-  #model-almanac .brand {
-    min-height: 44px;
+  /* 顶栏底色只铺首行 60px，第二行留空让页面背景透出来 */
+  #model-almanac .hd::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 60px;
+    z-index: -1;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--m-bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--m-line);
+  }
+  #model-almanac .brand,
+  #model-almanac nav {
+    min-height: 60px;
   }
   #model-almanac nav {
     margin-left: auto;
-    min-height: 44px;
   }
   #model-almanac .model-tabs {
     order: 3;
     flex: 0 0 100%;
-    overflow-x: visible;
-    padding-bottom: 8px;
+    width: 100%;
+    max-width: min(760px, 100%);
+    margin: 10px auto 12px;
+    padding: 5px;
+    justify-content: center;
+    justify-content: safe center;
+    overflow-x: auto;
+    border: 1px solid var(--m-line);
+    border-radius: 999px;
+    background: var(--m-card);
+    box-shadow: 0 8px 20px -14px rgba(43, 38, 34, 0.45);
   }
 }
