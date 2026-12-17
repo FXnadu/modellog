@@ -107,6 +107,33 @@ import { renderModelTabs, renderTimeline } from "../lib/render";
     window.addEventListener("resize", syncScrollState);
     syncScrollState();
 
+    /* ===== 上滑浏览时收起胶囊 =====
+       手指往上滑（页面向下滚）就把胶囊藏起来，把底部空间让给列表；
+       往回滑或回到顶部再放出来。只在胶囊吸底的小屏生效。 */
+    let lastScrollY = Math.max(0, window.scrollY);
+    let scrollTicking = false;
+
+    const syncBarVisibility = () => {
+      scrollTicking = false;
+      if (!window.matchMedia("(max-width: 820px)").matches) return;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastScrollY;
+      if (Math.abs(delta) < 6) return;
+      if (y < 24 || delta < 0) tabList.classList.remove("is-hidden");
+      else tabList.classList.add("is-hidden");
+      lastScrollY = y;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(syncBarVisibility);
+      },
+      { passive: true },
+    );
+
     const matches = (item: HTMLElement, filter: string) => {
       if (filter === "all") return true;
       if (filter === "open") return item.dataset.open === "true";

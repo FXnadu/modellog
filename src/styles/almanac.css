@@ -1256,7 +1256,8 @@
 
 /* 常见问题：与本页容器同宽 */
 #model-almanac .tool-faq {
-  max-width: 1120px;
+  /* 与上方时间轴同一内容列：760 正文 + 左右 24 内边距，整体居中 */
+  max-width: 808px;
   margin: 40px auto 0;
   padding: 0 24px 40px;
 }
@@ -1549,6 +1550,18 @@
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    transition: transform 0.24s ease, opacity 0.24s ease;
+  }
+  /* 上滑看列表时把胶囊收起来，把高度让给内容；回滑或回到顶部再放出来 */
+  #model-almanac .model-tabs.is-hidden {
+    transform: translateY(calc(100% + 12px));
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #model-almanac .model-tabs {
+      transition: none;
+    }
   }
   [data-theme="dark"] #model-almanac .model-tabs {
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
