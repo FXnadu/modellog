@@ -2,6 +2,7 @@
    在 Astro 构建时（Node）执行，产物是静态 HTML，运行时零请求。
    数据源：src/data/models.json */
 import data from "../data/models.json";
+import vendorInfo from "../data/vendors.json";
 import { SITE } from "../config";
 
 export interface Model {
@@ -280,6 +281,7 @@ const VENDOR_SLUG: Record<string, string> = {
   生数科技: "shengshu",
   爱诗科技: "aishi",
   美团: "meituan",
+  蚂蚁数科: "antdigital",
   vivo: "vivo",
   "Stability AI": "stability",
   Runway: "runway",
@@ -316,26 +318,14 @@ function vlink(v: string): string {
   );
 }
 
-/* 类型图标：内联 SVG，随文字颜色走 */
-const TYPE_ICON: Record<string, string> = {
-  文本: '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-  多模态:
-    '<rect x="3" y="4" width="11" height="11" rx="2"/><circle cx="7" cy="8" r="1.5"/><path d="m4 13 3-3 3 3"/><path d="M16 7h5M16 11h5M16 15h5"/>',
-  智能体: '<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9.5 16.5h5"/>',
-  图像: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/>',
-  视频: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
-  音频: '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>',
-};
-
-function typeIcon(t: string): string {
-  return '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">' + (TYPE_ICON[t] || TYPE_ICON["文本"]) + "</svg>";
-}
+/* 类型徽章只留文字：图标只可能出现在类型上，其余徽章没有，一排看起来忽高忽低，
+   所以统一不带图标（类型文字本身就够认了，也省掉一张类型→图形的对照表） */
 
 const TIER_LABEL: Record<string, string> = { A: "官方来源", B: "媒体整理", C: "平台收录", D: "来源待补" };
 
 function badges(m: Model): string {
   const map: Record<string, string> = { 正式版: "b-ga", 预览版: "b-pv" };
-  let h = '<span class="badge b-type">' + typeIcon(m.type) + m.type + "</span>";
+  let h = '<span class="badge b-type">' + m.type + "</span>";
   h += '<span class="badge ' + (map[m.status] || "b-type") + '">' + m.status + "</span>";
   if (m.open) h += '<span class="badge b-open">开源</span>';
   const t = m.sourceTier || "D";
@@ -774,7 +764,7 @@ export function renderAnalysis(): string {
   );
 }
 
-function chronicleHTML(list: Model[]): string {
+function chronicleHTML(list: Model[], opts: { hideVendor?: boolean } = {}): string {
   if (!list.length) return emptyHTML();
   const groups: Record<string, Model[]> = {};
   list.forEach((m) => {
@@ -818,11 +808,13 @@ function chronicleHTML(list: Model[]): string {
             "</h3>" +
             badges(m) +
             "</div>" +
-            '<div class="cmeta">' +
-            vlink(m.vendor) +
-            '<span class="dot"></span><span class="vendor">' +
-            m.region +
-            "</span></div>" +
+            (opts.hideVendor
+              ? ""
+              : '<div class="cmeta">' +
+                vlink(m.vendor) +
+                '<span class="dot"></span><span class="vendor">' +
+                m.region +
+                "</span></div>") +
             '<p class="desc">' +
             m.desc +
             "</p>" +
@@ -857,62 +849,133 @@ function emptyHTML(): string {
 }
 
 /* ===================== 厂商专属编年页 ===================== */
+export interface VendorInfo {
+  hq?: string;
+  founded?: string;
+  site?: string;
+  docs?: string;
+  intro?: string;
+}
+
+const VENDOR_INFO = vendorInfo as unknown as Record<string, VendorInfo>;
+
+/* 公司身份信息按 models.json 里的 vendor 名索引；没填就返回空对象，调用方逐项判空 */
+function infoOf(v: string): VendorInfo {
+  return VENDOR_INFO[v] || VENDOR_INFO[vslug(v)] || {};
+}
+
+/* "1M" / "128K" / "未公布" → 可比较的数值；解析不出来算 -1 */
+function ctxSize(s: string): number {
+  const m = /([\d.]+)\s*([MK])?/i.exec(s || "");
+  if (!m) return -1;
+  const n = parseFloat(m[1]);
+  if (!isFinite(n)) return -1;
+  if (!m[2]) return n;
+  return m[2].toUpperCase() === "M" ? n * 1e6 : n * 1e3;
+}
+
+/* 数值原样显示，去掉原字段里的补充说明（如 “10M（Scout）”） */
+function ctxLabel(s: string): string {
+  const m = /([\d.]+)\s*([MK])?/i.exec(s || "");
+  if (!m) return s;
+  return m[1] + (m[2] ? m[2].toUpperCase() : "");
+}
+
+const ym = (d: string) => d.slice(0, 4) + "." + d.slice(5, 7);
+
+const statCell = (label: string, value: string, wide = false) =>
+  '<div class="vstat' +
+  (wide ? " vstat--wide" : "") +
+  '"><dt>' +
+  label +
+  "</dt><dd>" +
+  value +
+  "</dd></div>";
+
+/* 统计条：全部来自模型字段的确定性聚合，不依赖当前时间，数据不动这里就不会变 */
+function vendorStats(list: Model[]): string {
+  const cells: string[] = [];
+  cells.push(statCell("收录", list.length + " 个模型"));
+
+  const first = list[list.length - 1].announced;
+  const last = list[0].announced;
+  cells.push(statCell("跨度", ym(first) + (ym(first) === ym(last) ? "" : " – " + ym(last))));
+
+  const opens = list.filter((m) => m.open).length;
+  const closed = list.length - opens;
+  const weights = [opens ? "开放 " + opens : "", closed ? "闭源 " + closed : ""].filter(Boolean);
+  if (weights.length) cells.push(statCell("权重", weights.join(" · ")));
+
+  const ctxTop = list.reduce(
+    (best, m) => (ctxSize(m.ctx) > ctxSize(best.ctx) ? m : best),
+    list[0]
+  );
+  if (ctxSize(ctxTop.ctx) > 0) cells.push(statCell("最大上下文", ctxLabel(ctxTop.ctx)));
+
+  /* 类型分布逐项容易占满半行，单独占一行，读起来更像一条“能力构成” */
+  const byType: Record<string, number> = {};
+  list.forEach((m) => {
+    byType[m.type] = (byType[m.type] || 0) + 1;
+  });
+  const types = Object.keys(byType).sort((a, b) => byType[b] - byType[a]);
+  if (types.length) {
+    cells.push(statCell("类型", types.map((t) => t + " " + byType[t]).join(" · "), true));
+  }
+
+  return '<dl class="vstats">' + cells.join("") + "</dl>";
+}
+
 export function renderVendor(slug: string): string {
   const v = vendorBySlug(slug);
   if (!v) return "";
   const list = modelsOfVendor(v);
-  const newest = list[0].announced;
-  const oldest = list[list.length - 1].announced;
-  const region = list[0].region || "";
-  const opens = list.filter((m) => m.open).length;
+  const info = infoOf(v);
 
-  // 顶部厂商切换条：当前厂商高亮，其余直接跳到各自的编年页
-  const chips = VENDORS.slice()
-    .sort((a, b) => a.localeCompare(b))
-    .map(
-      (x) =>
-        '<a class="vchip' +
-        (x === v ? " on" : "") +
-        '" href="' +
-        vendorUrl(x) +
-        '">' +
-        vmark(x) +
-        "<span>" +
-        x +
-        "</span></a>"
-    )
-    .join("");
+  const eyebrow = [
+    info.hq,
+    info.founded ? info.founded + " 年" : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const links = [
+    info.site ? { href: info.site, label: "官网" } : null,
+    info.docs ? { href: info.docs, label: "模型文档" } : null,
+  ].filter(Boolean) as { href: string; label: string }[];
 
   return (
     '<section class="wrap vpage">' +
+    '<div class="vpage-inner">' +
     '<a class="back" href="/"><span>←</span><span>返回时间轴</span></a>' +
     '<div class="vpage-head">' +
     '<div class="vpage-logo">' +
     vmark(v) +
     "</div>" +
     '<div class="vpage-meta">' +
-    '<div class="dno">公司编年</div>' +
+    (eyebrow ? '<div class="dno">' + eyebrow + "</div>" : "") +
     "<h1>" +
     v +
     "</h1>" +
-    "<p>收录 <b>" +
-    list.length +
-    "</b> 个模型" +
-    (region ? " · " + region : "") +
-    " · " +
-    oldest +
-    " 至 " +
-    newest +
-    " · 开放权重 " +
-    opens +
-    " 个</p>" +
+    (info.intro ? '<p class="vpage-quote">' + info.intro + "</p>" : "") +
+    (links.length
+      ? '<div class="vpage-links">' +
+        links
+          .map(
+            (l) =>
+              '<a href="' +
+              l.href +
+              '" target="_blank" rel="noopener">' +
+              l.label +
+              "<span>↗</span></a>"
+          )
+          .join("") +
+        "</div>"
+      : "") +
     "</div>" +
     "</div>" +
-    '<div class="vchip-row">' +
-    chips +
-    "</div>" +
+    vendorStats(list) +
     '<div class="vpage-list">' +
-    chronicleHTML(list) +
+    chronicleHTML(list, { hideVendor: true }) +
+    "</div>" +
     "</div>" +
     footerHTML() +
     "</section>"
@@ -1021,6 +1084,7 @@ export function footerHTML(): string {
   return (
     "<footer>" +
     '<div class="fvol">' + SITE.host + "</div>" +
+    '<div class="flinks"><a href="/about/">关于与反馈</a></div>' +
     "</footer>"
   );
 }

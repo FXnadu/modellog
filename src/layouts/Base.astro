@@ -18,7 +18,9 @@ const active = path.startsWith("/companies")
   ? "companies"
   : path.startsWith("/analysis")
     ? "analysis"
-    : "home";
+    : path.startsWith("/about")
+      ? "about"
+      : "home";
 
 const graph: Record<string, unknown>[] = [
   {
@@ -116,8 +118,19 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
       <section class="tool" id="model-almanac">
         <div class="hd">
           <a class="brand" href="/">
-            <strong>模型年鉴</strong>
-            <span>{SITE.name}</span>
+            <img
+              class="brand-logo brand-logo--light"
+              src="/brand/modellog-lockup.svg"
+              height="32"
+              alt="ModelLog · 模型年鉴"
+            />
+            <img
+              class="brand-logo brand-logo--dark"
+              src="/brand/modellog-lockup-dark.svg"
+              height="32"
+              alt=""
+              aria-hidden="true"
+            />
           </a>
           <slot name="tabs" />
           <nav id="mainNav" aria-label="主导航">
@@ -132,6 +145,10 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
             <a href="/analysis/" class:list={[{ on: active === "analysis" }]}>
               <svg class="tab-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7" /><path d="M3 20h18" /></svg>
               <span>数据分析</span>
+            </a>
+            <a href="/about/" class:list={[{ on: active === "about" }]}>
+              <svg class="tab-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 11.2v5" /><circle cx="12" cy="8" r="0.9" fill="currentColor" stroke="none" /></svg>
+              <span>关于</span>
             </a>
           </nav>
         </div>

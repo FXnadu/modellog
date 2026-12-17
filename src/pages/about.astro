@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config";
+import { MODELS, VENDORS, VOLUME } from "../lib/render";
+
+const title = `关于 — ${SITE.name}`;
+const description = `ModelLog 是一个非商业的公益项目。问题反馈、数据纠错与加入维护，请发邮件到 team@modellog.cn。`;
+
+const MAIL = "team@modellog.cn";
+const mailto = (subject: string) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}`;
+const startYear = MODELS.reduce(
+  (min, m) => (m.announced < min ? m.announced : min),
+  MODELS[0]?.announced || VOLUME.cut,
+).slice(0, 4);
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/about/"
+  breadcrumb={[
+    { name: "首页", path: "/" },
+    { name: "关于", path: "/about/" },
+  ]}
+>
+  <section class="wrap cover">
+    <h1 class="page-title">关于</h1>
+    <p class="page-sub">
+      ModelLog 是一个非商业的公益项目：把 {startYear} 年底以来公开发布的人工智能模型排成一条时间轴，
+      只收已经发布的，每条都标来源。没有账号，没有广告，也不卖数据。
+    </p>
+
+    <div class="about-stats">
+      <div class="stat"><b>{MODELS.length}</b><span>条模型记录</span></div>
+      <div class="stat"><b>{VENDORS.length}</b><span>家公司</span></div>
+      <div class="stat"><b>{startYear}</b><span>起收录年份</span></div>
+      <div class="stat stat--date"><b>{VOLUME.cut}</b><span>数据截止</span></div>
+    </div>
+
+    <div class="an-sec">
+      <div class="sec-h"><h2>问题反馈</h2><span class="ln"></span></div>
+      <p class="an-note">数据写错、模型漏收、页面出问题，都发邮件到这里，会有维护者人工看。</p>
+
+      <div class="fb">
+        <div class="fb-main">
+          <div class="fb-label">反馈邮箱</div>
+          <a class="fb-mail" href={`mailto:${MAIL}`}>{MAIL}</a>
+        </div>
+        <div class="fb-acts">
+          <a class="a-btn" href={mailto("模型数据反馈")}>写邮件反馈</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="an-sec">
+      <div class="sec-h"><h2>一起维护</h2><span class="ln"></span></div>
+      <p class="an-note">
+        这部档案靠志愿者用业余时间维护，欢迎新成员加入。不需要全职，也不需要机构背景，
+        每月能拿出几个小时、愿意给改动附上来源就够了。
+      </p>
+      <ol class="join-steps">
+        <li>发邮件到 <a href={mailto("申请加入维护")}>{MAIL}</a>，标题写「申请加入维护」。</li>
+        <li>说明每月能投入多少时间、擅长什么，有项目、文章或代码链接更好。</li>
+      </ol>
+      <p class="about-sign">公益项目，没有报酬，贡献记在维护名单里。</p>
+    </div>
+
+    <p class="about-note">内容仅供参考；公司名、Logo 与模型名归各自权利人所有。</p>
+
+    <footer><div class="fvol">{SITE.host}</div></footer>
+  </section>
+</Base>
