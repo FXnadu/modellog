@@ -193,7 +193,48 @@ import { renderModelTabs, renderTimeline } from "../lib/render";
       });
 
       if (moveFocus) activeTab.focus();
+
+      // 同步宽屏下拉的按钮文案与状态
+      if (filterLabel) filterLabel.textContent = (activeTab.textContent || "").trim();
+      filterWrap?.classList.toggle("is-filtered", filter !== "all");
     };
+
+    /* ===== 宽屏的分类下拉 =====
+       窄屏还是底部吸底胶囊条；宽屏 7 个分类收进顶栏一个下拉菜单，省掉一整行。 */
+    const filterWrap = document.querySelector<HTMLElement>(".model-filter");
+    const filterBtn = document.querySelector<HTMLButtonElement>(".model-filter-btn");
+    const filterLabel = document.querySelector<HTMLElement>(".model-filter-label");
+    const headerBox = document.querySelector<HTMLElement>(".hd");
+    const wideScreen = window.matchMedia("(min-width: 821px)");
+
+    function setMenuOpen(open: boolean) {
+      if (!headerBox || !filterBtn) return;
+      headerBox.classList.toggle("is-tabs-open", open);
+      filterBtn.setAttribute("aria-expanded", String(open));
+      // 打开时把焦点放到当前选中项，键盘能直接用上下键换分类
+      if (open) tabList?.querySelector<HTMLElement>(".model-tab.on")?.focus();
+    }
+
+    filterBtn?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setMenuOpen(!headerBox?.classList.contains("is-tabs-open"));
+    });
+
+    // 点菜单外面、按 Esc、切到窄屏都收起
+    document.addEventListener("pointerdown", (event) => {
+      if (!headerBox?.classList.contains("is-tabs-open")) return;
+      const target = event.target;
+      if (target instanceof Node && filterWrap?.contains(target)) return;
+      setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !headerBox?.classList.contains("is-tabs-open")) return;
+      setMenuOpen(false);
+      filterBtn?.focus();
+    });
+
+    wideScreen.addEventListener("change", () => setMenuOpen(false));
 
     tabList.addEventListener("click", (event) => {
       const target = event.target;
@@ -202,6 +243,8 @@ import { renderModelTabs, renderTimeline } from "../lib/render";
       if (tab && tabList.contains(tab)) {
         activateTab(tab);
         centerTab(tab);
+        // 选完收起下拉；键盘用方向键换分类时不收，方便连着比
+        setMenuOpen(false);
       }
     });
 

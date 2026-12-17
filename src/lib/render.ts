@@ -363,10 +363,15 @@ const MODEL_TABS: Array<[string, string]> = [
   ["closed", "闭源模型"],
 ];
 
-/* 分类标签：并入顶栏，与品牌、导航同处一行 */
+/* 分类标签：宽屏收进顶栏的一个下拉菜单，窄屏仍是吸底的可横滑胶囊条 */
 export function renderModelTabs(): string {
   return (
-    '<div class="model-tabs" role="tablist" aria-label="模型分类">' +
+    '<div class="model-filter">' +
+    '<button class="model-filter-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="model-tabs-panel">' +
+    '<span class="model-filter-label">全部模型</span>' +
+    '<span class="model-filter-caret" aria-hidden="true"></span>' +
+    "</button>" +
+    '<div class="model-tabs" id="model-tabs-panel" role="tablist" aria-label="模型分类">' +
     MODEL_TABS.map(
       ([value, label], index) =>
         '<button class="model-tab' +
@@ -383,7 +388,7 @@ export function renderModelTabs(): string {
         label +
         "</button>"
     ).join("") +
-    "</div>"
+    "</div></div>"
   );
 }
 

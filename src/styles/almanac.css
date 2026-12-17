@@ -1781,62 +1781,109 @@
   }
 }
 
-/* ===== ≥821px：顶栏与分类胶囊分成两块 =====
-   首行 60px 顶栏只留品牌 + 页面导航（时间轴/公司/数据分析）；
-   分类胶囊脱离顶栏底色，单独做成一条浮动胶囊栏，居中压到正文 760 列上，
-   视觉上属于内容筛选，不再和顶栏导航混在一个色块里。
+/* ===== 分类下拉：宽屏把 7 个分类收进一个下拉菜单 =====
+   基础态放在这里（按钮默认隐藏、箭头形状），窄屏沿用吸底胶囊条。 */
+#model-almanac .model-filter {
+  display: contents;
+}
+#model-almanac .model-filter-btn {
+  display: none;
+}
+#model-almanac .model-filter-caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  opacity: 0.6;
+  transition: transform 0.16s;
+}
+#model-almanac .hd.is-tabs-open .model-filter-caret {
+  transform: rotate(180deg);
+}
+
+/* ===== ≥821px：分类收进顶栏的下拉菜单 =====
+   顶栏回到一行 60px：品牌 + 分类下拉 + 导航。
+   分类不再单独占一行，点开下拉再选，省掉一整行，也不会和导航排成两串胶囊。
    与 ≤820px 小程序块互斥，互不影响。 */
 @media (min-width: 821px) {
-  #model-almanac .hd {
-    height: auto;
-    flex-wrap: wrap;
-    gap: 0 16px;
-    background: transparent;
-    border-bottom: 0;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  /* 顶栏底色只铺首行 60px，第二行留空让页面背景透出来 */
-  #model-almanac .hd::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 60px;
-    z-index: -1;
-    pointer-events: none;
-    background: color-mix(in srgb, var(--m-bg) 88%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--m-line);
-  }
-  #model-almanac .brand,
-  #model-almanac nav {
-    min-height: 60px;
-  }
-  #model-almanac nav {
-    margin-left: auto;
-  }
-  #model-almanac .model-tabs {
-    order: 3;
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: min(760px, 100%);
-    margin: 8px auto 10px;
-    padding: 0;
-    justify-content: center;
-    justify-content: safe center;
-    overflow-x: auto;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-  /* 导航的当前项也做成胶囊，和分类胶囊同一套圆角语言（靠位置和分隔线区分，不靠形状） */
+  /* 导航当前项做成胶囊，和分类下拉、菜单项同一套圆角语言 */
   #model-almanac nav a {
     border-radius: 999px;
     padding: 6px 14px;
   }
-  /* 下滚收起 header，上滚滑回来（整块，含下面的分类胶囊栏） */
+
+  #model-almanac .model-filter {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    margin-right: auto;
+  }
+  #model-almanac .model-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid var(--m-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--m-text);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background 0.16s, color 0.16s, border-color 0.16s;
+  }
+  #model-almanac .model-filter-btn:hover,
+  #model-almanac .hd.is-tabs-open .model-filter-btn {
+    background: var(--m-hover);
+    color: var(--m-ink);
+  }
+  /* 选中的不是「全部」时按钮实心主色，一眼看出当前筛的是哪类 */
+  #model-almanac .model-filter.is-filtered .model-filter-btn {
+    border-color: transparent;
+    background: var(--m-brand);
+    color: var(--m-on-brand);
+    font-weight: 600;
+  }
+
+  /* 下拉面板：贴在顶栏下方（顶栏 60px，避开那条分隔线），竖向列表 */
+  #model-almanac .model-tabs {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    z-index: 70;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    width: max-content;
+    min-width: 168px;
+    padding: 6px;
+    overflow: visible;
+    border: 1px solid var(--m-line);
+    border-radius: 14px;
+    background: var(--m-card);
+    box-shadow: 0 16px 32px -18px rgba(43, 38, 34, 0.5);
+  }
+  #model-almanac .hd.is-tabs-open .model-tabs {
+    display: flex;
+  }
+  #model-almanac .model-tab {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 13px;
+    text-align: left;
+  }
+  #model-almanac .model-tab.on {
+    background: var(--m-brand);
+    color: var(--m-on-brand);
+    font-weight: 600;
+  }
+
+  /* 下滚收起 header，上滚滑回来 */
   #model-almanac .hd {
     transition: transform 0.2s ease-out;
   }
