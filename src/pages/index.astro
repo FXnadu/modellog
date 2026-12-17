@@ -127,7 +127,7 @@ import { renderModelTabs, renderTimeline } from "../lib/render";
       const y = Math.max(0, window.scrollY);
       const delta = y - lastScrollY;
       if (Math.abs(delta) < 6) return;
-      const hide = y > 24 && delta > 0;
+      const hide = y > 120 && delta > 0;
       if (headerEl) headerEl.classList.toggle("is-hidden", hide);
       if (window.matchMedia("(max-width: 820px)").matches) {
         tabList.classList.toggle("is-hidden", hide);

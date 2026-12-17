@@ -1821,19 +1821,24 @@
     flex: 0 0 100%;
     width: 100%;
     max-width: min(760px, 100%);
-    margin: 10px auto 12px;
-    padding: 5px;
+    margin: 8px auto 10px;
+    padding: 0;
     justify-content: center;
     justify-content: safe center;
     overflow-x: auto;
-    border: 1px solid var(--m-line);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  /* 导航的当前项也做成胶囊，和分类胶囊同一套圆角语言（靠位置和分隔线区分，不靠形状） */
+  #model-almanac nav a {
     border-radius: 999px;
-    background: var(--m-card);
-    box-shadow: 0 8px 20px -14px rgba(43, 38, 34, 0.45);
+    padding: 6px 14px;
   }
   /* 下滚收起 header，上滚滑回来（整块，含下面的分类胶囊栏） */
   #model-almanac .hd {
-    transition: transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: transform 0.2s ease-out;
   }
   #model-almanac .hd.is-hidden {
     transform: translateY(-100%);
