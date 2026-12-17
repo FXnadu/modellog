@@ -23,7 +23,13 @@ import { renderModelTabs, renderTimeline } from "../lib/render";
     const canScroll = () => tabList.scrollWidth > tabList.clientWidth + 1;
 
     const syncScrollState = () => {
-      tabList.classList.toggle("is-scrollable", canScroll());
+      const scrollable = canScroll();
+      tabList.classList.toggle("is-scrollable", scrollable);
+      tabList.classList.toggle("at-start", tabList.scrollLeft <= 1);
+      tabList.classList.toggle(
+        "at-end",
+        tabList.scrollLeft + tabList.clientWidth >= tabList.scrollWidth - 1,
+      );
     };
 
     /* 选中某个分类后，把它滑到可视区中间，避免选中的胶囊停在屏幕外 */
@@ -105,6 +111,7 @@ import { renderModelTabs, renderTimeline } from "../lib/render";
     );
 
     window.addEventListener("resize", syncScrollState);
+    tabList.addEventListener("scroll", syncScrollState, { passive: true });
     syncScrollState();
 
     /* ===== 上滑浏览时收起胶囊 =====

@@ -108,6 +108,8 @@
   gap: 8px;
   cursor: pointer;
   min-width: 0;
+  /* 品牌不参与压缩，窄屏下宁可让分类条内滑动，也不能被标签压住 */
+  flex: 0 0 auto;
 }
 #model-almanac .brand strong {
   font-size: 17px;
@@ -210,12 +212,13 @@
   color: var(--m-muted);
 }
 
-/* 模型分类：直接放进顶栏，与品牌、导航同一行；放不下时横向滑动 */
+/* 模型分类：直接放进顶栏，与品牌、导航同一行；放不下时横向滑动。
+   标签做成胶囊：未选中细描边，选中实心主色。 */
 #model-almanac .model-tabs {
   display: flex;
   flex: 1 1 auto;
   min-width: 0;
-  gap: 2px;
+  gap: 6px;
   margin: 0;
   overflow-x: auto;
   scrollbar-width: none;
@@ -233,11 +236,26 @@
   -webkit-user-select: none;
   user-select: none;
 }
+/* 桌面端放不下时，两端用渐隐提示还能滑动（起始/末尾不渐隐，免得削掉首尾的胶囊） */
+@media (min-width: 821px) {
+  #model-almanac .model-tabs.is-scrollable {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  #model-almanac .model-tabs.is-scrollable.at-start {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 14px), transparent 100%);
+  }
+  #model-almanac .model-tabs.is-scrollable.at-end {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 100%);
+  }
+}
 #model-almanac .model-tab {
   flex: 0 0 auto;
-  padding: 6px 10px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--m-line);
+  border-radius: 999px;
   background: transparent;
   color: var(--m-text);
   font-family: inherit;
@@ -245,13 +263,14 @@
   line-height: 1.5;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.16s, color 0.16s;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
 }
 #model-almanac .model-tab:hover {
   background: var(--m-hover);
   color: var(--m-ink);
 }
 #model-almanac .model-tab.on {
+  border-color: transparent;
   background: var(--m-brand);
   color: var(--m-on-brand);
   font-weight: 600;
@@ -1762,28 +1781,5 @@
   }
 }
 
-/* ===== 821–999px：顶栏断档区间 =====
-   此区间三段（品牌 + 7 个分类标签 + 导航）一行放不下，标签会被裁切成半截。
-   恢复两行：首行品牌 + 导航（导航靠右），分类标签折到第二行完整铺开；保持吸顶。
-   与 ≤820px 小程序块互斥，互不影响。 */
-@media (min-width: 821px) and (max-width: 999px) {
-  #model-almanac .hd {
-    height: auto;
-    flex-wrap: wrap;
-    gap: 0 16px;
-    padding-top: 8px;
-  }
-  #model-almanac .brand {
-    min-height: 44px;
-  }
-  #model-almanac nav {
-    margin-left: auto;
-    min-height: 44px;
-  }
-  #model-almanac .model-tabs {
-    order: 3;
-    flex: 0 0 100%;
-    overflow-x: visible;
-    padding-bottom: 8px;
-  }
-}
+/* ===== 821–999px：顶栏保持一行 =====
+   品牌 + 分类胶囊 + 导航挤在同一行，分类放不下就在条内横向滑动，不再折行成两栏。 */
