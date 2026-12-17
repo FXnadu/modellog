@@ -18,6 +18,95 @@ import { renderModelTabs, renderTimeline } from "../lib/render";
     const tabs = Array.from(tabList.querySelectorAll<HTMLButtonElement>("[data-filter]"));
     const months = Array.from(timeline.querySelectorAll<HTMLElement>(".vt-month"));
 
+    /* ===== 分类胶囊的横向滑动 =====
+       窄屏放不下时可以滑动：触屏走浏览器原生横滑，桌面用鼠标拖拽或滚轮。 */
+    const canScroll = () => tabList.scrollWidth > tabList.clientWidth + 1;
+
+    const syncScrollState = () => {
+      tabList.classList.toggle("is-scrollable", canScroll());
+    };
+
+    /* 选中某个分类后，把它滑到可视区中间，避免选中的胶囊停在屏幕外 */
+    const centerTab = (tab: HTMLElement) => {
+      if (!canScroll()) return;
+      const box = tabList.getBoundingClientRect();
+      const rect = tab.getBoundingClientRect();
+      const delta = rect.left - box.left - (box.width - rect.width) / 2;
+      tabList.scrollTo({ left: tabList.scrollLeft + delta, behavior: "smooth" });
+    };
+
+    let dragId: number | null = null;
+    let dragFromX = 0;
+    let dragFromLeft = 0;
+    let dragMoved = 0;
+    let suppressClick = false;
+
+    tabList.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0 || !canScroll()) return;
+      dragId = event.pointerId;
+      dragFromX = event.clientX;
+      dragFromLeft = tabList.scrollLeft;
+      dragMoved = 0;
+    });
+
+    tabList.addEventListener("pointermove", (event) => {
+      if (dragId !== event.pointerId) return;
+      const dx = event.clientX - dragFromX;
+      dragMoved = Math.max(dragMoved, Math.abs(dx));
+      if (dragMoved < 5) return;
+      // 超过阈值才算拖拽并接管指针：单纯点击不会被吃掉
+      if (!tabList.hasPointerCapture(event.pointerId)) {
+        tabList.setPointerCapture(event.pointerId);
+        tabList.classList.add("is-dragging");
+      }
+      tabList.scrollLeft = dragFromLeft - dx;
+    });
+
+    const stopDrag = () => {
+      if (dragId === null) return;
+      if (tabList.hasPointerCapture(dragId)) tabList.releasePointerCapture(dragId);
+      dragId = null;
+      tabList.classList.remove("is-dragging");
+      if (dragMoved >= 5) {
+        suppressClick = true;
+        window.setTimeout(() => (suppressClick = false), 350);
+      }
+      dragMoved = 0;
+    };
+
+    tabList.addEventListener("pointerup", stopDrag);
+    tabList.addEventListener("pointercancel", stopDrag);
+
+    // 拖完浏览器还会补一次 click，这里拦掉，免得滑一下就把分类切了
+    tabList.addEventListener(
+      "click",
+      (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      },
+      true,
+    );
+
+    // 滚轮在胶囊条上直接横向滑动；滑到头就把滚动交回页面
+    tabList.addEventListener(
+      "wheel",
+      (event) => {
+        if (!canScroll() || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+        const atStart = tabList.scrollLeft <= 1 && event.deltaY < 0;
+        const atEnd =
+          tabList.scrollLeft + tabList.clientWidth >= tabList.scrollWidth - 1 && event.deltaY > 0;
+        if (atStart || atEnd) return;
+        event.preventDefault();
+        tabList.scrollLeft += event.deltaY;
+      },
+      { passive: false },
+    );
+
+    window.addEventListener("resize", syncScrollState);
+    syncScrollState();
+
     const matches = (item: HTMLElement, filter: string) => {
       if (filter === "all") return true;
       if (filter === "open") return item.dataset.open === "true";
@@ -72,7 +161,10 @@ import { renderModelTabs, renderTimeline } from "../lib/render";
       const target = event.target;
       if (!(target instanceof Element)) return;
       const tab = target.closest<HTMLButtonElement>("[data-filter]");
-      if (tab && tabList.contains(tab)) activateTab(tab);
+      if (tab && tabList.contains(tab)) {
+        activateTab(tab);
+        centerTab(tab);
+      }
     });
 
     tabList.addEventListener("keydown", (event) => {

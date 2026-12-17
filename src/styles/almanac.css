@@ -224,6 +224,15 @@
 #model-almanac .model-tabs::-webkit-scrollbar {
   display: none;
 }
+/* 放不下时可横滑：能滑的时候给抓取光标，拖拽中禁用文本选择 */
+#model-almanac .model-tabs.is-scrollable {
+  cursor: grab;
+}
+#model-almanac .model-tabs.is-dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
 #model-almanac .model-tab {
   flex: 0 0 auto;
   padding: 6px 10px;
@@ -1486,7 +1495,8 @@
 }
 
 /* ===== 小程序式布局（窄屏）：顶部居中标题栏 + 底部固定 TabBar =====
-   顶栏：品牌主名居中、副标隐藏；分类标签另起一行横滑（仅首页有），整体吸顶。
+   顶栏：品牌主名居中、副标隐藏，只剩一行标题栏。
+   分类标签（仅首页有）：从顶栏挪到 TabBar 正上方，做成一条浮动胶囊；胶囊内标签横滑不换行。
    主导航：脱离顶栏，固定在屏幕底部三等分，图标在上文字在下，适配全面屏安全区。 */
 @media (max-width: 820px) {
   #model-almanac .hd {
@@ -1515,22 +1525,53 @@
     display: none;
   }
 
-  /* 分类标签：标题栏下方独占一行，单行横向滑动 */
+  /* 分类标签：浮动胶囊条，悬在 TabBar 正上方；标签本身也是胶囊，横滑不换行 */
   #model-almanac .model-tabs {
-    order: 2;
-    flex: 0 0 100%;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 10px);
+    z-index: 69;
+    display: flex;
     flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
     margin: 0;
-    padding: 0 18px 8px;
+    padding: 6px 8px;
+    background: var(--m-card);
+    background: color-mix(in srgb, var(--m-card) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--m-line);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(43, 38, 34, 0.1);
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+  }
+  [data-theme="dark"] #model-almanac .model-tabs {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
   }
   #model-almanac .model-tabs::-webkit-scrollbar {
     display: none;
   }
   #model-almanac .model-tab {
-    min-height: 38px;
+    min-height: 34px;
+    padding: 0 14px;
+    border-color: var(--m-line);
+    border-radius: 999px;
+    background: transparent;
+  }
+  #model-almanac .model-tab:hover {
+    background: var(--m-hover);
+  }
+  /* 选中态保持实心主色胶囊，和未选中的描边胶囊区分 */
+  #model-almanac .model-tab.on {
+    border-color: transparent;
+    background: var(--m-brand);
+    color: var(--m-on-brand);
+    font-weight: 600;
   }
 
   /* ===== 底部 TabBar：图标 + 文字，三等分，固定吸底 ===== */
@@ -1587,9 +1628,12 @@
   #model-almanac nav a.on .tab-ico {
     stroke-width: 2.2;
   }
-  /* 正文底部留白，避免固定 TabBar 盖住最后的 FAQ / 页脚 */
+  /* 正文底部留白，避免固定 TabBar 盖住最后的 FAQ / 页脚；有分类胶囊时再让出一条 */
   #model-almanac {
     padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+  #model-almanac:has(.model-tabs) {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 64px);
   }
 }
 
