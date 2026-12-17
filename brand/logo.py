@@ -5,7 +5,7 @@
 """
 import os
 import wm
-from wm import fmt, Mark, w1, w1_mono, w1_ruler, compact, paths, CN_ITEMS, CN_BB, CN_W
+from wm import fmt, Mark, w1, w1_mono, w1_ruler, compact, paths, layout, axis, CN_ITEMS, CN_BB, CN_W
 
 INK, MUTED, SEA, AMBER, PAPER = wm.INK, wm.MUTED, wm.SEA, wm.AMBER, wm.PAPER
 DARK_TXT, DARK_SEA, DARK_AMBER, DARK_BG = "#fff8e7", "#8fb6c4", "#f2c46a", "#0c1118"
@@ -34,19 +34,28 @@ write("modellog-wordmark-ruler.svg", ruler.file(comment="扩展版：时间轴�
 # ---------------------------------------------------------------- 字标 + 中文名组合
 def lockup(c1, c2, ac, cn_color, line_color):
     m = Mark()
-    # 重新生成一份带颜色的字标
-    base = w1(c1, c2, ac)
-    x0, y0, x1, y1 = base.bb
-    m.add(base.inner(), (x0, y0, x1, y1))
-    # 中文名：字高取字标大写高度的 0.86 倍，垂直对齐到字母的视觉中心
-    cap_top = -70.0
-    cy = (cap_top + 0.0) / 2
-    cn_h = 60.0
+    # 顶栏专用字标：与主字标 w1 同字形，但时间轴弱化（贴近字、细线、小节点），
+    # 避免英文因"字 + 完整时间轴"整体偏大，导致与中文视觉重量不等。
+    t, bb, _ = layout([
+        dict(text="Model", color=c1, tracking=-0.014),
+        dict(text="Log", color=c2, tracking=-0.014, gap=0.004),
+    ])
+    m.add(t, bb)
+    x0, y0, x1, y1 = bb
+    ay = y1 + 10.0
+    nodes = [(0.0, 4.2, False), (0.33, 4.2, False), (0.66, 4.2, False), (1.0, 5.6, True)]
+    m.add(axis(x0, x1, ay, c2, ac, lw=2.4, nodes=nodes), (x0, ay - 5.6, x1, ay + 5.6))
+    # 中文名：字高与拉丁大写一致，中线对齐到 cap 中心，两者视觉上齐平、大小统一
+    CAP = 74.05  # 拉丁大写高（user unit）
+    cn_h = CAP
+    cy = -CAP / 2
     k = cn_h / (CN_BB[3] - CN_BB[1])
-    gap = 30.0
+    gap = 26.0
     lx = x1 + gap
-    m.add(f'<rect x="{fmt(lx)}" y="{fmt(cap_top + 4)}" width="2.4" height="{fmt(-cap_top - 8)}" fill="{line_color}"/>',
-          (lx, cap_top + 4, lx + 2.4, -4))
+    # 分隔线取拉丁大写高度：顶齐 cap line，底齐 baseline
+    ly, lh = -CAP, CAP
+    m.add(f'<rect x="{fmt(lx)}" y="{fmt(ly)}" width="2.4" height="{fmt(lh)}" fill="{line_color}"/>',
+          (lx, ly, lx + 2.4, ly + lh))
     tx = lx + 2.4 + gap
     ty = cy - (CN_BB[1] + CN_BB[3]) / 2 * k
     m.add(f'<g transform="translate({fmt(tx)} {fmt(ty)}) scale({fmt(k)})" fill="{cn_color}">{paths(CN_ITEMS, cn_color)}</g>',

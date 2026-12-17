@@ -1,0 +1,258 @@
+{
+  "_doc": {
+    "用途": "厂商页的「公司身份」信息。只在公司层面变化时改这个文件（改名、被收购、总部搬迁、换官网）；模型增删、价格变动都不需要动它。",
+    "键": "直接写 models.json 里的 vendor 名（如 \"Meta\"、\"月之暗面\"），和模型数据一一对应，不用记 slug。",
+    "字段": {
+      "hq": "国家 · 城市",
+      "founded": "公司成立年，四位数字字符串；口径不清就留空",
+      "site": "官网或该家的模型主页",
+      "docs": "模型文档 / 开发者入口，没有就省略",
+      "intro": "官网（或官方文档、官方报告）里的一句话自我介绍，逐字照录，不改写、不翻译、不润色。只截取完整句子，最多两句；带版本号的句子（如\"已发布 V4\"）截掉，避免每出一个模型就得改。查不到官方原话就留空，不要自己编。"
+    },
+    "渲染规则": "每个字段都可缺省，缺了就整块不渲染，页面上不会出现占位符或半截内容。没填 intro 的公司只显示统计条。"
+  },
+  "OpenAI": {
+    "hq": "美国 · 旧金山",
+    "founded": "2015",
+    "site": "https://openai.com/",
+    "docs": "https://platform.openai.com/docs/models",
+    "intro": "We believe our research will eventually lead to artificial general intelligence, a system that can solve human-level problems."
+  },
+  "Meta": {
+    "hq": "美国 · 门洛帕克",
+    "founded": "2004",
+    "site": "https://ai.meta.com/",
+    "docs": "https://www.llama.com/docs/",
+    "intro": "We’re advancing AI for a more connected world."
+  },
+  "Anthropic": {
+    "hq": "美国 · 旧金山",
+    "founded": "2021",
+    "site": "https://www.anthropic.com/",
+    "docs": "https://docs.anthropic.com/",
+    "intro": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+  },
+  "Google": {
+    "hq": "美国 · 山景城",
+    "founded": "1998",
+    "site": "https://deepmind.google/",
+    "docs": "https://ai.google.dev/gemini-api/docs/models",
+    "intro": "Our mission is to build AI responsibly to benefit humanity."
+  },
+  "DeepSeek": {
+    "hq": "中国 · 杭州",
+    "founded": "2023",
+    "site": "https://www.deepseek.com/",
+    "docs": "https://api-docs.deepseek.com/",
+    "intro": "探索未至之境。专注于研究世界领先的通用人工智能底层模型与技术。"
+  },
+  "阿里": {
+    "hq": "中国 · 杭州",
+    "founded": "1999",
+    "site": "https://qwen.ai/",
+    "docs": "https://qwen.readthedocs.io/",
+    "intro": "Qwen offers comprehensive functionality spanning chatbot, image and video understanding, image generation, document processing, web search integration, tool utilization, and artifacts."
+  },
+  "腾讯": {
+    "hq": "中国 · 深圳",
+    "founded": "1998",
+    "site": "https://hunyuan.tencent.com/",
+    "docs": "https://cloud.tencent.com/document/product/1729",
+    "intro": "腾讯混元大模型（Tencent HY）是由腾讯公司全链路自研的通用与多模态大模型家族，覆盖图像、3D 等模态，面向内容生产、知识问答、业务自动化等场景提供企业级服务。"
+  },
+  "字节跳动": {
+    "hq": "中国 · 北京",
+    "founded": "2012",
+    "site": "https://seed.bytedance.com/",
+    "docs": "https://www.volcengine.com/docs/82379",
+    "intro": "字节跳动 Seed 团队成立于 2023 年，致力于寻找通用智能的新方法，追求智能上限。"
+  },
+  "百度": {
+    "hq": "中国 · 北京",
+    "founded": "2000",
+    "site": "https://ernie.baidu.com/",
+    "docs": "https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html",
+    "intro": "百度是拥有强大互联网基础的领先AI公司，以“用科技让复杂的世界更简单”为使命。"
+  },
+  "科大讯飞": {
+    "hq": "中国 · 合肥",
+    "founded": "1999",
+    "site": "https://xinghuo.xfyun.cn/",
+    "docs": "https://www.xfyun.cn/doc/spark/",
+    "intro": "讯飞星火具备语音、翻译、学习、办公、创作、研究等能力，有记忆能懂你，让你的成果更快交付。"
+  },
+  "小米": {
+    "hq": "中国 · 北京",
+    "founded": "2010",
+    "site": "https://mimo.mi.com/"
+  },
+  "华为": {
+    "hq": "中国 · 深圳",
+    "founded": "1987",
+    "site": "https://www.huaweicloud.com/product/modelarts.html",
+    "docs": "https://support.huaweicloud.com/modelarts/",
+    "intro": "ModelArts 是面向开发者的一站式 AI 开发平台，可快速创建和部署模型，管理全周期 AI 工作流。"
+  },
+  "快手": {
+    "hq": "中国 · 北京",
+    "founded": "2011",
+    "site": "https://klingai.kuaishou.com/",
+    "intro": "Create AI videos, images, audio, avatars, and effects in one workspace."
+  },
+  "昆仑万维": {
+    "hq": "中国 · 北京",
+    "founded": "2008",
+    "site": "https://skywork.ai/"
+  },
+  "蚂蚁数科": {
+    "hq": "中国 · 杭州",
+    "site": "https://www.antgroup.com/"
+  },
+  "商汤": {
+    "hq": "中国 · 上海",
+    "founded": "2014",
+    "site": "https://www.sensetime.com/",
+    "intro": "商汤科技提供日日新大模型、生成式 AI、视觉 AI 与 AI 算力产品及服务，支持企业与开发者探索 AI 应用。"
+  },
+  "智谱": {
+    "hq": "中国 · 北京",
+    "founded": "2019",
+    "site": "https://www.zhipuai.cn/",
+    "docs": "https://docs.bigmodel.cn/",
+    "intro": "Inspiring AGI to Benefit Humanity."
+  },
+  "月之暗面": {
+    "hq": "中国 · 北京",
+    "founded": "2023",
+    "site": "https://www.moonshot.cn/",
+    "docs": "https://platform.moonshot.cn/docs",
+    "intro": "欢迎探索月之暗面，寻求将能源转化为智能的最优解。"
+  },
+  "MiniMax": {
+    "hq": "中国 · 上海",
+    "founded": "2021",
+    "site": "https://www.minimaxi.com/",
+    "intro": "MiniMax是全球领先的通用人工智能科技公司，致力于“与所有人共创智能”，自主研发了一系列多模态通用大模型。"
+  },
+  "阶跃星辰": {
+    "hq": "中国 · 上海",
+    "founded": "2023",
+    "site": "https://www.stepfun.com/",
+    "docs": "https://platform.stepfun.com/docs",
+    "intro": "阶跃星辰于 2023 年 4 月成立，以“智能阶跃，十倍每个人的可能”为使命。"
+  },
+  "百川智能": {
+    "hq": "中国 · 北京",
+    "founded": "2023",
+    "site": "https://www.baichuan-ai.com/",
+    "intro": "百川智能以帮助大众轻松、普惠地获取世界知识和专业服务为使命，致力于通过语言AI的突破，构建中国最优秀的大模型底座。"
+  },
+  "零一万物": {
+    "hq": "中国 · 北京",
+    "founded": "2023",
+    "site": "https://www.01.ai/",
+    "intro": "零一万物以一号位工程牵引，让 AI 转型成为可衡量的经营结果。"
+  },
+  "生数科技": {
+    "hq": "中国 · 北京",
+    "founded": "2023",
+    "site": "https://www.vidu.cn/",
+    "intro": "Vidu AI 作为国内首个纯自研的AI视频生成模型，专注于将文字和图像转化为高质量的动态视频的同时，保持主体一致性。"
+  },
+  "爱诗科技": {
+    "hq": "中国 · 北京",
+    "founded": "2023",
+    "site": "https://pixverse.ai/",
+    "intro": "PixVerse 将视频生成与制作领域的专有 AI 研究拓展至实时世界。"
+  },
+  "美团": {
+    "hq": "中国 · 北京",
+    "founded": "2010",
+    "site": "https://longcat.chat/"
+  },
+  "vivo": {
+    "hq": "中国 · 东莞",
+    "founded": "2009",
+    "site": "https://www.vivo.com/",
+    "intro": "vivo蓝心大模型BlueLM覆盖了十亿、百亿、千亿三个参数量级，全面覆盖用户核心场景。"
+  },
+  "Mistral": {
+    "hq": "法国 · 巴黎",
+    "founded": "2023",
+    "site": "https://mistral.ai/",
+    "docs": "https://docs.mistral.ai/",
+    "intro": "We make the models. You keep them."
+  },
+  "xAI": {
+    "hq": "美国 · 帕洛阿尔托",
+    "founded": "2023",
+    "site": "https://x.ai/",
+    "docs": "https://docs.x.ai/",
+    "intro": "We build AI to understand the universe."
+  },
+  "Cohere": {
+    "hq": "加拿大 · 多伦多",
+    "founded": "2019",
+    "site": "https://cohere.com/",
+    "docs": "https://docs.cohere.com/",
+    "intro": "Tools for generative AI, advanced search, and multilingual capabilities—built to keep your enterprise in full control."
+  },
+  "NVIDIA": {
+    "hq": "美国 · 圣克拉拉",
+    "founded": "1993",
+    "site": "https://build.nvidia.com/",
+    "intro": "Experience the leading models to build enterprise generative AI apps now."
+  },
+  "微软": {
+    "hq": "美国 · 雷德蒙德",
+    "founded": "1975",
+    "site": "https://azure.microsoft.com/en-us/products/ai-foundry",
+    "intro": "Our mission is to empower every person and every organization on the planet to achieve more."
+  },
+  "AWS": {
+    "hq": "美国 · 西雅图",
+    "founded": "2006",
+    "site": "https://aws.amazon.com/bedrock/",
+    "intro": "使用 Amazon Bedrock，通过 API 轻松访问领先的基础模型，快速构建和扩展生成式 AI 应用。"
+  },
+  "Apple": {
+    "hq": "美国 · 库比蒂诺",
+    "founded": "1976",
+    "site": "https://www.apple.com/apple-intelligence/"
+  },
+  "Stability AI": {
+    "hq": "英国 · 伦敦",
+    "founded": "2019",
+    "site": "https://stability.ai/",
+    "intro": "Stability AI is the enterprise-ready creative partner for teams and creators, delivering professional-grade generative AI tools and solutions for content production at scale."
+  },
+  "Midjourney": {
+    "hq": "美国 · 旧金山",
+    "founded": "2022",
+    "site": "https://www.midjourney.com/"
+  },
+  "Luma AI": {
+    "hq": "美国 · 雷德伍德城",
+    "founded": "2021",
+    "site": "https://lumalabs.ai/",
+    "intro": "Luma builds multimodal foundation models and applications for creating video, image, and physical-world “world models.”"
+  },
+  "Runway": {
+    "hq": "美国 · 纽约",
+    "founded": "2018",
+    "site": "https://runwayml.com/",
+    "intro": "Runway is building foundational Real-World Intelligence that is changing how the world’s top brands, companies, agencies and studios are able to tell their stories."
+  },
+  "ElevenLabs": {
+    "hq": "美国 · 纽约",
+    "founded": "2022",
+    "site": "https://elevenlabs.io/",
+    "intro": "Create lifelike speech with our AI voice generator and voice agents platform."
+  },
+  "Black Forest Labs": {
+    "hq": "德国 · 弗赖堡",
+    "founded": "2024",
+    "site": "https://bfl.ai/",
+    "intro": "Unified intelligence for the creative and physical world."
+  }
+}
